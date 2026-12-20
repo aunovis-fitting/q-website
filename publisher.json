@@ -25,7 +25,10 @@
       "children": [
         {
           "title": "Bau",
-          "page": "q-manto/bau"
+          "page": "q-manto/bau",
+          "nodes": [
+            "Bauindustrie"
+          ]
         },
         {
           "title": "Industrie",
