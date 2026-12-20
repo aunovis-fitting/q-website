@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><!-- QPublisher: frame support --><style>:where(body){margin:0;font-family:var(--qp-font,system-ui,sans-serif);color:var(--qp-color,CanvasText);line-height:1.5}:where(a){color:var(--qp-link,LinkText)}</style><script>(function(){if(window.parent===window)return;var last=0;function report(){var h=Math.ceil(document.documentElement.getBoundingClientRect().height);if(h&&h!==last){last=h;parent.postMessage({qpFrame:1,height:h},"*")}}addEventListener("message",function(e){var d=e.data;if(e.source!==parent||!d||d.qpStyle!==1)return;var s=document.documentElement.style;["font","color","link"].forEach(function(k){if(typeof d[k]==="string"&&d[k].length<300)s.setProperty("--qp-"+k,d[k])});report()});addEventListener("load",report);addEventListener("resize",report);if(window.ResizeObserver)new ResizeObserver(report).observe(document.documentElement);else setInterval(report,500);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Q!Manto Subscription — Rechner</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --page:#F7F8F8; --card:#FFFFFF; --text:#15262B; --muted:#6B7B7A; --line:#DDE3E2;
+  --accent:#D98E2B; --teal:#3E7C78; --red:#A8443B; --tint:#EEF2F1;
+  --shadow:0 1px 2px rgba(21,38,43,.06), 0 4px 16px rgba(21,38,43,.05);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#101A1D; --card:#18262A; --text:#E9EEED; --muted:#93A3A2; --line:#2B3B3F;
+    --accent:#E8A552; --teal:#5DAFA9; --red:#D97A6F; --tint:#1E2F33;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#101A1D; --card:#18262A; --text:#E9EEED; --muted:#93A3A2; --line:#2B3B3F;
+  --accent:#E8A552; --teal:#5DAFA9; --red:#D97A6F; --tint:#1E2F33;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+*{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--page); color:var(--text); font-family:"Inter","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif; font-size:15px; line-height:1.55}
+.wrap{max-width:1240px; margin:0 auto; padding:26px 18px 56px}
+header{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline; justify-content:space-between; margin-bottom:20px}
+h1{font-size:22px; font-weight:600; margin:0}
+.sub{color:var(--muted); font-size:14px; margin:4px 0 0; max-width:78ch}
+button.reset{background:none; border:1px solid var(--line); color:var(--muted); border-radius:8px; padding:7px 14px; font:inherit; font-size:13px; cursor:pointer}
+button.reset:hover{color:var(--text); border-color:var(--muted)}
+.panel{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:var(--shadow); margin-bottom:18px}
+.panel h2{font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; font-weight:600}
+.cols{display:grid; grid-template-columns:minmax(300px,390px) 1fr; gap:18px; align-items:start}
+@media (max-width:900px){ .cols{grid-template-columns:1fr} }
+.ctrl{margin-bottom:16px}
+.ctrl:last-child{margin-bottom:2px}
+.ctrl .row{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:5px}
+.ctrl label{font-size:14px}
+.ctrl .val{font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap}
+.ctrl .hint{font-size:12px; color:var(--muted); margin-top:3px}
+input[type=range]{width:100%; accent-color:var(--teal); height:22px; margin:0}
+.seg{display:flex; gap:6px; flex-wrap:wrap}
+.seg button{flex:1 1 auto; min-width:76px; background:var(--tint); border:1px solid transparent; color:var(--text); border-radius:8px; padding:7px 8px; font:inherit; font-size:13px; cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal); color:#fff; font-weight:600}
+.price{display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between; align-items:flex-end}
+.price .big{font-size:42px; font-weight:700; line-height:1.05; font-variant-numeric:tabular-nums; color:var(--accent)}
+.price .cap{font-size:13px; color:var(--muted); margin-top:2px}
+.price .side{text-align:right; font-size:13px; color:var(--muted)}
+.price .side b{display:block; font-size:19px; color:var(--text); font-variant-numeric:tabular-nums}
+table{width:100%; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums}
+th,td{text-align:right; padding:6px 7px; border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); font-weight:600}
+tr:last-child td{border-bottom:none}
+tr.strong td{font-weight:700}
+td.pos{color:var(--teal); font-weight:600}
+td.neg{color:var(--red); font-weight:600}
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:11px}
+.kpi{background:var(--tint); border-radius:10px; padding:12px 14px}
+.kpi .n{font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.15}
+.kpi .k{font-size:12.5px; color:var(--muted); margin-top:3px}
+.note{font-size:12.5px; color:var(--muted); margin:10px 0 0}
+.warn{margin-top:12px; border-radius:10px; padding:10px 13px; font-size:13px; background:rgba(168,68,59,.1); color:var(--red); border:1px solid rgba(168,68,59,.3)}
+.ok{margin-top:12px; border-radius:10px; padding:10px 13px; font-size:13px; background:var(--tint); color:var(--muted)}
+svg{display:block; width:100%; height:auto}
+.legend{display:flex; gap:16px; font-size:12.5px; color:var(--muted); margin-top:6px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Q!Manto Subscription — Rechner</h1>
+      <p class="sub">Subscription mit allen Modulen, Abrechnung quartalsweise im Voraus, Vertragslaufzeit ein Jahr. Tokens werden 1:1 durchgereicht und auf derselben Quartalsrechnung abgerechnet. Datenaufbereitung, Integration und Weiterentwicklung laufen als Dienstleistung nach Tagessatz.</p>
+    </div>
+    <button class="reset" id="reset">Zurücksetzen</button>
+  </header>
+
+  <div class="cols">
+    <div>
+      <div class="panel">
+        <h2>A · Subscription je Kunde</h2>
+        <div class="ctrl">
+          <div class="row"><label for="flat">Q!Manto Basic, alle Module</label><span class="val" id="flatV"></span></div>
+          <input type="range" id="flat" min="0" max="1500" step="10">
+          <div class="hint">Fixer Aufschlag auf Betrieb und Wartung, für alle Module</div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="users">Nutzer beim Kunden</label><span class="val" id="usersV"></span></div>
+          <input type="range" id="users" min="1" max="250" step="1">
+          <div class="hint" id="usersHint"></div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="stepPrice">Aufpreis je 10 Nutzer</label><span class="val" id="stepPriceV"></span></div>
+          <input type="range" id="stepPrice" min="0" max="500" step="10">
+          <div class="hint" id="userSumHint"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>A2 · Modell und Tokens</h2>
+        <div class="ctrl">
+          <div class="row"><label>Sprachmodell</label><span class="val" id="modelV"></span></div>
+          <div class="seg" id="modelSel">
+            <button data-v="0" type="button">Mistral EU</button>
+            <button data-v="1" type="button">Anthropic auf Bedrock EU</button>
+          </div>
+          <div class="hint" id="modelHint"></div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="tokPrice">Preis je Million Tokens</label><span class="val" id="tokPriceV"></span></div>
+          <input type="range" id="tokPrice" min="0" max="40" step="1">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="tokPerReq">Tokens je Anfrage</label><span class="val" id="tokPerReqV"></span></div>
+          <input type="range" id="tokPerReq" min="1000" max="60000" step="1000">
+          <div class="hint" id="tokExample"></div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="reqPerUser">Anfragen je Nutzer und Monat</label><span class="val" id="reqPerUserV"></span></div>
+          <input type="range" id="reqPerUser" min="0" max="600" step="10">
+          <div class="hint" id="reqHint"></div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="budget">Monatsbudget</label><span class="val" id="budgetV"></span></div>
+          <input type="range" id="budget" min="0" max="2000" step="50">
+          <div class="hint" id="budgetHint"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>B · Betriebskosten je Kunde</h2>
+        <div class="ctrl">
+          <div class="row"><label for="gpuCost">KI-Rechner je Monat</label><span class="val" id="gpuCostV"></span></div>
+          <input type="range" id="gpuCost" min="0" max="1500" step="10">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="dataCost">Daten-Rechner je Kunde</label><span class="val" id="dataCostV"></span></div>
+          <input type="range" id="dataCost" min="0" max="600" step="10">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="share">Kunden je KI-Rechner</label><span class="val" id="shareV"></span></div>
+          <input type="range" id="share" min="1" max="20" step="1">
+          <div class="hint" id="shareHint"></div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="maintCost">Wartung je Kunde</label><span class="val" id="maintCostV"></span></div>
+          <input type="range" id="maintCost" min="0" max="400" step="10">
+          <div class="hint" id="costSumHint"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>C · Dienstleistung — Sätze und Durchschnitt</h2>
+        <div class="ctrl">
+          <div class="row"><label for="rate">Tagessatz</label><span class="val" id="rateV"></span></div>
+          <input type="range" id="rate" min="500" max="1600" step="20">
+          <div class="hint">Individuelle Weiterentwicklung, Datenaufbereitung, Integration</div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="avgUsers">Nutzer je Durchschnittskunde</label><span class="val" id="avgUsersV"></span></div>
+          <input type="range" id="avgUsers" min="1" max="250" step="1">
+          <div class="hint" id="avgUsersHint"></div>
+        </div>
+        <table id="avgBox" style="margin:-4px 0 16px"></table>
+        <div class="ctrl">
+          <div class="row"><label for="prep">Datenaufbereitung, Schnitt je Neukunde</label><span class="val" id="prepV"></span></div>
+          <input type="range" id="prep" min="0" max="60" step="1">
+          <div class="hint">Grundlage für Hochlauf und Amortisation, nicht für den Kunden in Block F</div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="integ">Integration, Schnitt je Neukunde</label><span class="val" id="integV"></span></div>
+          <input type="range" id="integ" min="0" max="60" step="1">
+          <div class="hint">Anpassungen zur Einbindung in die Kundenlösung</div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="evo">Weiterentwicklung, Schnitt je Kunde und Jahr</label><span class="val" id="evoV"></span></div>
+          <input type="range" id="evo" min="0" max="30" step="1">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="intRate">Interner Kostensatz je PT</label><span class="val" id="intRateV"></span></div>
+          <input type="range" id="intRate" min="200" max="900" step="25">
+          <div class="hint" id="dlHint"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>D · Team und Zeitraum</h2>
+        <div class="ctrl">
+          <div class="row"><label for="init">Initialkosten bis Ende 2026</label><span class="val" id="initV"></span></div>
+          <input type="range" id="init" min="0" max="600000" step="10000">
+          <div class="hint" id="initHint"></div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="devs">Entwickler</label><span class="val" id="devsV"></span></div>
+          <input type="range" id="devs" min="0" max="10" step="0.5">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="devcost">Kosten je Entwickler und Jahr</label><span class="val" id="devcostV"></span></div>
+          <input type="range" id="devcost" min="50000" max="200000" step="2500">
+          <div class="hint" id="devHint"></div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="pdays">Produktive Tage je Person</label><span class="val" id="pdaysV"></span></div>
+          <input type="range" id="pdays" min="120" max="230" step="5">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="amortY">Betrachtungszeitraum</label><span class="val" id="amortYV"></span></div>
+          <input type="range" id="amortY" min="1" max="8" step="1">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="startY">Erstes Geschäftsjahr</label><span class="val" id="startYV"></span></div>
+          <input type="range" id="startY" min="2026" max="2032" step="1">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="newc">Neukunden pro Jahr</label><span class="val" id="newcV"></span></div>
+          <input type="range" id="newc" min="0" max="24" step="1">
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>E · Beispielrechnung — Subscription</h2>
+        <div class="price">
+          <div>
+            <div class="big" id="month"></div>
+            <div class="cap" id="monthCap"></div>
+          </div>
+          <div class="side">
+            Quartalsrechnung <b id="quarter"></b>
+            Jahresvertrag <b id="year"></b>
+          </div>
+        </div>
+        <table id="calc" style="margin-top:14px"></table>
+      </div>
+
+      <div class="panel">
+        <h2>F · Beispielrechnung — Dienstleistung</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; margin-bottom:14px">
+          <div class="ctrl" style="margin:0">
+            <div class="row"><label for="custPrep">Datenaufbereitung</label><span class="val" id="custPrepV"></span></div>
+            <input type="range" id="custPrep" min="0" max="60" step="1">
+          </div>
+          <div class="ctrl" style="margin:0">
+            <div class="row"><label for="custInteg">Integration</label><span class="val" id="custIntegV"></span></div>
+            <input type="range" id="custInteg" min="0" max="60" step="1">
+          </div>
+          <div class="ctrl" style="margin:0">
+            <div class="row"><label for="custEvo">Weiterentwicklung je Jahr</label><span class="val" id="custEvoV"></span></div>
+            <input type="range" id="custEvo" min="0" max="30" step="1">
+          </div>
+        </div>
+        <table id="dl"></table>
+        <p class="note" id="dlNote"></p>
+      </div>
+
+      <div class="panel">
+        <h2>G · Amortisation</h2>
+        <div class="ctrl" style="max-width:420px">
+          <div class="row"><label>Gerechnet wird mit</label><span class="val" id="calcBaseV"></span></div>
+          <div class="seg" id="calcBase">
+            <button data-v="0" type="button">Kunde aus der Beispielrechnung</button>
+            <button data-v="1" type="button">Durchschnittskunde</button>
+          </div>
+          <div class="hint" id="calcBaseHint"></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="n" id="devYear"></div><div class="k">Teamkosten je Jahr</div></div>
+          <div class="kpi"><div class="n" id="custValue"></div><div class="k">Wert je Kunde über den Zeitraum</div></div>
+          <div class="kpi"><div class="n" id="runCust"></div><div class="k">Bestandskunden, die das Team laufend tragen</div></div>
+          <div class="kpi"><div class="n" id="needCust"></div><div class="k">Kunden, bis Initialkosten und Team bezahlt sind</div></div>
+        </div>
+        <div id="amortMsg"></div>
+      </div>
+
+      <div class="panel">
+        <h2>H · Hochlauf über fünf Geschäftsjahre</h2>
+        <div id="chart"></div>
+        <div class="legend"><span><i style="background:var(--teal)"></i>Umsatz</span><span><i style="background:var(--muted)"></i>Kosten inklusive Team</span></div>
+        <div class="scroll"><table id="years" style="margin-top:10px"></table></div>
+        <div id="cap"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DEFAULTS = {
+    flat:430, users:25, stepUsers:10, stepPrice:100, model:0, tokPrice:1, tokPriceAlt:3, tokPerReq:8000, reqPerUser:200, budget:0,
+    gpuCost:300, dataCost:100, share:10, maintCost:100,
+    rate:980, calcBase:1, avgUsers:25, prep:5, integ:5, evo:2, custPrep:5, custInteg:5, custEvo:2, intRate:500,
+    init:240000, devs:1.5, devcost:80000, pdays:200, amortY:4, startY:2027, newc:15
+  };
+  var S = Object.assign({}, DEFAULTS);
+  var KEY = "qmanto-subscription-v13";
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw){ var p = JSON.parse(raw); Object.keys(DEFAULTS).forEach(function(k){ if (typeof p[k] === "number") S[k] = p[k]; }); }
+  } catch(e){}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+  var fmt = new Intl.NumberFormat("de-DE",{maximumFractionDigits:0});
+  function eur(n){ return fmt.format(Math.round(n)) + " €"; }
+  function num(n,d){ return new Intl.NumberFormat("de-DE",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}).format(n); }
+  function el(id){ return document.getElementById(id); }
+
+  function model(){
+    var tiers = S.stepUsers > 0 ? Math.ceil(S.users / S.stepUsers) : 0;
+    var userRev = tiers * S.stepPrice;
+    var shared = S.share > 0 ? S.gpuCost / S.share : 0;
+    var opsCost = shared + S.dataCost + S.maintCost;
+    var price = S.model ? S.tokPriceAlt : S.tokPrice;
+    var reqTotal = S.users * S.reqPerUser;
+    var tokenRaw = S.tokPerReq * reqTotal / 1000000 * price;
+    var capped = S.budget > 0 && tokenRaw > S.budget;
+    var tokenCost = capped ? S.budget : tokenRaw;
+
+    var subBase = opsCost + S.flat;
+    var subMonth = subBase + userRev;
+    var invoiceMonth = subMonth + tokenCost;
+    var costMonth = opsCost;
+    var dbMonth = subMonth - costMonth;
+
+    var quarter = invoiceMonth * 3;
+    var yearRev = invoiceMonth * 12;
+
+    var setupDays = S.prep + S.integ;
+    var setupRev = setupDays * S.rate;
+    var setupCost = setupDays * S.intRate;
+    var setupDb = setupRev - setupCost;
+
+    var evoRev = S.evo * S.rate;
+    var evoCost = S.evo * S.intRate;
+    var evoDb = evoRev - evoCost;
+
+    var cDays = S.custPrep + S.custInteg;
+    var cRev = cDays * S.rate;
+    var cCost = cDays * S.intRate;
+    var cDb = cRev - cCost;
+    var cEvoRev = S.custEvo * S.rate;
+
+    var avgTiers = Math.ceil(S.avgUsers / 10);
+    var avgSubMonth = opsCost + S.flat + avgTiers * S.stepPrice;
+    var avgDbMonth = S.flat + avgTiers * S.stepPrice;
+    var avgReq = S.avgUsers * S.reqPerUser;
+    var avgTokenRaw = S.tokPerReq * avgReq / 1000000 * price;
+    var avgToken = (S.budget > 0 && avgTokenRaw > S.budget) ? S.budget : avgTokenRaw;
+    var avgInvoice = avgSubMonth + avgToken;
+
+    var devYear = S.devs * S.devcost;
+    var initYear = S.amortY > 0 ? S.init / S.amortY : 0;
+    var totalEffort = S.init + devYear * S.amortY;
+    var capacity = S.devs * S.pdays;
+
+    var useE = S.calcBase === 0;
+    var effDb = useE ? dbMonth : avgDbMonth;
+    var effSub = useE ? subMonth : avgSubMonth;
+    var effToken = useE ? tokenCost : avgToken;
+    var effInvoice = useE ? invoiceMonth : avgInvoice;
+
+    var runYear = effDb * 12 + evoDb;
+    var custValue = setupDb + runYear * S.amortY;
+    var needCust = custValue > 0 ? Math.ceil(totalEffort / custValue) : Infinity;
+    var runCust = runYear > 0 ? Math.ceil(devYear / runYear) : Infinity;
+    var runWith = runYear > 0 ? Math.max(0, Math.ceil((devYear - S.newc * setupDb) / runYear)) : Infinity;
+
+    var years = [];
+    for (var n = 1; n <= 5; n++){
+      var avg = S.newc * (n - 1) + S.newc / 2;
+      var end = S.newc * n;
+      var rev = S.newc * setupRev + effInvoice * 12 * avg + avg * evoRev;
+      var cost = S.newc * setupCost + (opsCost + effToken) * 12 * avg + avg * evoCost + devYear + (n <= S.amortY ? initYear : 0);
+      var pt = S.newc * setupDays + avg * S.evo;
+      years.push({ year:n, label:String(S.startY + n - 1), customers:end, rev:rev, cost:cost,
+                   res:rev-cost, margin: rev>0 ? (rev-cost)/rev : 0, pt:pt });
+    }
+
+    return { tiers:tiers, userRev:userRev, useE:useE, effDb:effDb, effSub:effSub, avgTiers:avgTiers, avgSubMonth:avgSubMonth, avgDbMonth:avgDbMonth, avgToken:avgToken, avgInvoice:avgInvoice, reqTotal:reqTotal, shared:shared, opsCost:opsCost, tokenCost:tokenCost, tokenRaw:tokenRaw, capped:capped, price:price, invoiceMonth:invoiceMonth, subBase:subBase,
+             subMonth:subMonth, costMonth:costMonth, dbMonth:dbMonth, quarter:quarter, yearRev:yearRev,
+             setupDays:setupDays, setupRev:setupRev, setupCost:setupCost, setupDb:setupDb,
+             evoRev:evoRev, evoCost:evoCost, evoDb:evoDb, runYear:runYear, cDays:cDays, cRev:cRev, cCost:cCost, cDb:cDb, cEvoRev:cEvoRev,
+             devYear:devYear, initYear:initYear, totalEffort:totalEffort, capacity:capacity,
+             custValue:custValue, needCust:needCust, runCust:runCust, runWith:runWith, years:years };
+  }
+
+  function bar(m){
+    var W=640,H=220,padL=58,padB=26,padT=10;
+    var max=0; m.years.forEach(function(y){ max=Math.max(max,y.rev,y.cost); }); max=max||1;
+    var step=Math.pow(10,Math.floor(Math.log(max)/Math.LN10));
+    var top=Math.ceil(max/(step/2))*(step/2);
+    var plotH=H-padB-padT, plotW=W-padL-8, gw=plotW/m.years.length, bw=Math.min(26,gw/3.2);
+    var o=['<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Umsatz und Kosten je Jahr">'];
+    for (var g=0; g<=4; g++){
+      var v=top*g/4, y=padT+plotH-plotH*(v/top);
+      o.push('<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-8)+'" y2="'+y.toFixed(1)+'" stroke="var(--line)" stroke-width="1"/>');
+      o.push('<text x="'+(padL-8)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+num(v/1000)+'k</text>');
+    }
+    m.years.forEach(function(yr,i){
+      var cx=padL+gw*i+gw/2;
+      var hr=plotH*Math.max(0,yr.rev)/top, hc=plotH*Math.max(0,yr.cost)/top;
+      o.push('<rect x="'+(cx-bw-2).toFixed(1)+'" y="'+(padT+plotH-hr).toFixed(1)+'" width="'+bw+'" height="'+hr.toFixed(1)+'" rx="2" fill="var(--teal)"/>');
+      o.push('<rect x="'+(cx+2).toFixed(1)+'" y="'+(padT+plotH-hc).toFixed(1)+'" width="'+bw+'" height="'+hc.toFixed(1)+'" rx="2" fill="var(--muted)" opacity="0.55"/>');
+      o.push('<text x="'+cx.toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--muted)">'+yr.label+'</text>');
+    });
+    o.push('</svg>');
+    return o.join("");
+  }
+
+  function render(){
+    var m = model();
+
+    el("flatV").textContent = eur(S.flat) + " / Monat";
+    el("usersV").textContent = num(S.users) + (S.users === 1 ? " Nutzer" : " Nutzer");
+    el("usersHint").textContent = "Staffel " + num(m.tiers) + ": " + num((m.tiers-1)*S.stepUsers + 1) + " bis " + num(m.tiers*S.stepUsers) + " Nutzer.";
+    el("stepPriceV").textContent = eur(S.stepPrice) + " / Monat";
+    el("userSumHint").textContent = num(m.tiers) + " × " + eur(S.stepPrice) + " ergibt " + eur(m.userRev) + " Aufpreis; mit " + eur(m.opsCost) + " Betrieb und " + eur(S.flat) + " Basis sind das " + eur(m.subMonth) + ".";
+    el("modelV").textContent = S.model ? "Bedrock EU" : "Mistral EU";
+    Array.prototype.forEach.call(document.querySelectorAll("#modelSel button"), function(b){
+      b.setAttribute("aria-pressed", String(parseInt(b.dataset.v,10) === S.model));
+    });
+    el("modelHint").textContent = S.model
+      ? "Anthropic-Modell über AWS Bedrock, in der EU gehostet, mit Auftragsverarbeitungsvertrag. Betrieb der Anwendung weiterhin in Deutschland."
+      : "Mistral als europäisches Modell. Betrieb der Anwendung in Deutschland, Verarbeitung innerhalb der EU.";
+    el("tokPriceV").textContent = eur(m.price) + " / Mio";
+    el("tokPerReqV").textContent = fmt.format(S.tokPerReq) + " Tokens";
+    el("tokExample").textContent = "Beispiel: " + fmt.format(S.tokPerReq) + " Tokens entsprechen etwa " + fmt.format(Math.round(S.tokPerReq / 1400)) + " Seiten Kontext je Anfrage.";
+    el("reqPerUserV").textContent = fmt.format(S.reqPerUser) + " Anfragen";
+    el("reqHint").textContent = "Bei " + num(S.users) + " Nutzern sind das " + fmt.format(m.reqTotal) + " Anfragen im Monat, rund " + num(m.reqTotal * S.tokPerReq / 1000000, 1) + " Mio Tokens.";
+    el("budgetV").textContent = S.budget > 0 ? eur(S.budget) : "kein Limit";
+    el("budgetHint").textContent = S.budget > 0
+      ? (m.capped
+          ? "Der rechnerische Verbrauch von " + eur(m.tokenRaw) + " liegt über dem Budget — abgerechnet werden " + eur(S.budget) + "."
+          : "Verbrauch " + eur(m.tokenRaw) + " liegt unter dem Budget von " + eur(S.budget) + ".")
+      : "Ohne Limit wird der tatsächliche Verbrauch abgerechnet: " + eur(m.tokenRaw) + " im Monat. Der Kunde sieht seinen Verbrauch jederzeit ein.";
+
+    el("gpuCostV").textContent = eur(S.gpuCost) + " / Monat";
+    el("dataCostV").textContent = eur(S.dataCost) + " / Monat";
+    el("shareV").textContent = S.share === 1 ? "1 Kunde" : num(S.share) + " Kunden";
+    el("shareHint").textContent = "Nur der KI-Rechner wird geteilt: " + eur(S.gpuCost) + " durch " + num(S.share) + " ergibt " + eur(m.shared) + " je Kunde. Der Daten-Rechner steht exklusiv je Kunde.";
+    el("maintCostV").textContent = eur(S.maintCost) + " / Monat";
+    el("costSumHint").textContent = "Wartung und Betrieb zusammen " + eur(m.opsCost) + " im Monat: " + eur(m.shared) + " KI-Rechner, " + eur(S.dataCost) + " Daten-Rechner, " + eur(S.maintCost) + " Wartung.";
+
+    el("avgUsersV").textContent = num(S.avgUsers) + " Nutzer";
+    el("avgUsersHint").textContent = "Staffel " + num(m.avgTiers) + ", also " + num((m.avgTiers-1)*10+1) + " bis " + num(m.avgTiers*10) + " Nutzer.";
+    el("avgBox").innerHTML = '<tr><th>Durchschnittskunde</th><th>Monat</th><th>Jahr</th></tr>'
+      + '<tr><td>Subscription Q!Manto</td><td>' + eur(m.avgSubMonth) + '</td><td>' + eur(m.avgSubMonth * 12) + '</td></tr>'
+      + '<tr><td>Tokens durchgereicht</td><td>' + eur(m.avgToken) + '</td><td>' + eur(m.avgToken * 12) + '</td></tr>'
+      + '<tr class="strong"><td>Umsatz je Kunde</td><td>' + eur(m.avgInvoice) + '</td><td>' + eur(m.avgInvoice * 12) + '</td></tr>'
+      + '<tr class="strong"><td>davon Deckungsbeitrag</td><td class="pos">' + eur(m.avgDbMonth) + '</td><td class="pos">' + eur(m.avgDbMonth * 12) + '</td></tr>';
+    el("rateV").textContent = eur(S.rate) + " / Tag";
+    el("prepV").textContent = num(S.prep) + (S.prep === 1 ? " Tag" : " Tage");
+    el("integV").textContent = num(S.integ) + (S.integ === 1 ? " Tag" : " Tage");
+    el("evoV").textContent = num(S.evo) + (S.evo === 1 ? " Tag" : " Tage");
+    el("intRateV").textContent = eur(S.intRate);
+    el("dlHint").textContent = "Marge je Tag " + eur(S.rate - S.intRate) + ", das sind " + num((S.rate - S.intRate) / Math.max(1,S.rate) * 100) + " %.";
+
+    el("initV").textContent = eur(S.init);
+    el("initHint").textContent = "Über den Zeitraum umgelegt " + eur(m.initYear) + " je Jahr. Gesamtaufwand mit Team " + eur(m.totalEffort) + ".";
+    el("devsV").textContent = S.devs === 1 ? "1 Person" : num(S.devs, S.devs % 1 === 0 ? 0 : 1) + " Personen";
+    el("devcostV").textContent = eur(S.devcost);
+    el("devHint").textContent = "Zusammen " + eur(m.devYear) + " im Jahr bei " + num(m.capacity) + " Personentagen Kapazität.";
+    el("pdaysV").textContent = num(S.pdays) + " PT";
+    el("amortYV").textContent = S.amortY + (S.amortY === 1 ? " Jahr" : " Jahre");
+    el("startYV").textContent = String(S.startY);
+    el("newcV").textContent = S.newc + (S.newc === 1 ? " Abschluss" : " Abschlüsse");
+
+    el("month").textContent = eur(m.subMonth);
+    el("monthCap").textContent = "Subscription je Monat · " + num(S.users) + " Nutzer · zuzüglich Tokens nach Verbrauch";
+    el("quarter").textContent = eur(m.quarter);
+    el("year").textContent = eur(m.yearRev);
+
+    var rows = [
+      ["KI-Rechner, geteilt", eur(S.gpuCost) + " ÷ " + num(S.share), eur(m.shared)],
+      ["Daten-Rechner, exklusiv", "", eur(S.dataCost)],
+      ["Wartung je Kunde", "", eur(S.maintCost)],
+      ["Betrieb und Wartung", "", eur(m.opsCost)],
+      ["Q!Manto Basic, alle Module", "+ " + eur(S.flat), eur(m.subBase)],
+      ["Nutzerstaffel " + num((m.tiers-1)*10 + 1) + " bis " + num(m.tiers*10), "+ " + num(m.tiers) + " × " + eur(S.stepPrice), eur(m.subMonth)],
+      ["Subscription je Monat", "", eur(m.subMonth)],
+      ["Tokens 1:1 durchgereicht", "+ " + eur(m.tokenCost), eur(m.invoiceMonth)],
+      ["Quartalsrechnung im Voraus", eur(m.invoiceMonth) + " × 3", eur(m.quarter)],
+      ["Betriebskosten je Kunde", "− " + eur(m.opsCost), ""],
+      ["Deckungsbeitrag je Monat", num(m.subMonth > 0 ? m.dbMonth / m.subMonth * 100 : 0) + " % der Subscription", eur(m.dbMonth)]
+    ];
+    el("calc").innerHTML = '<tr><th>Position</th><th>Rechnung</th><th>Ergebnis</th></tr>' + rows.map(function(r){
+      var strong = (r[0] === "Subscription je Monat" || r[0] === "Deckungsbeitrag je Monat" || r[0] === "Quartalsrechnung im Voraus" || r[0] === "Betrieb und Wartung");
+      var cls = (r[0] === "Deckungsbeitrag je Monat") ? (m.dbMonth >= 0 ? "pos" : "neg") : "";
+      return '<tr class="'+(strong?"strong":"")+'"><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="'+cls+'">'+r[2]+'</td></tr>';
+    }).join("");
+
+    el("custPrepV").textContent = num(S.custPrep) + (S.custPrep === 1 ? " Tag" : " Tage");
+    el("custIntegV").textContent = num(S.custInteg) + (S.custInteg === 1 ? " Tag" : " Tage");
+    el("custEvoV").textContent = num(S.custEvo) + (S.custEvo === 1 ? " Tag" : " Tage");
+
+    var dl = [
+      ["Datenaufbereitung", num(S.custPrep) + " Tage", eur(S.custPrep * S.rate)],
+      ["Integration und Anpassungen", num(S.custInteg) + " Tage", eur(S.custInteg * S.rate)],
+      ["Summe beim Start", num(m.cDays) + " Tage", eur(m.cRev)],
+      ["Interne Kosten", "− " + eur(m.cCost), ""],
+      ["Deckungsbeitrag beim Start", "", eur(m.cDb)],
+      ["Weiterentwicklung je Jahr", num(S.custEvo) + " Tage", eur(m.cEvoRev)]
+    ];
+    el("dl").innerHTML = '<tr><th>Leistung</th><th>Umfang</th><th>Betrag</th></tr>' + dl.map(function(r,i){
+      var strong = (i === 2 || i === 4);
+      return '<tr class="'+(strong?"strong":"")+'"><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+    }).join("");
+    el("dlNote").textContent = "Gilt für den Beispielkunden; Hochlauf und Amortisation rechnen mit den Durchschnitten aus Block C, sofern dort umgeschaltet. Laufzeitlizenz und Sonderleistungen werden individuell kalkuliert: Datenaufbereitung bei unstrukturierten Beständen, Integrationsleistungen und Softwareanpassungen zur Einbindung in die Kundenlösung, jeweils zum Tagessatz von " + eur(S.rate) + ".";
+
+    var inf = function(v){ return isFinite(v) ? num(v) : "—"; };
+    el("calcBaseV").textContent = m.useE ? "Beispielkunde" : "Durchschnittskunde";
+    Array.prototype.forEach.call(document.querySelectorAll("#calcBase button"), function(b){
+      b.setAttribute("aria-pressed", String(parseInt(b.dataset.v,10) === S.calcBase));
+    });
+    el("calcBaseHint").textContent = (m.useE
+      ? num(S.users) + " Nutzer wie oben konfiguriert: "
+      : num(S.avgUsers) + " Nutzer im Schnitt: ")
+      + eur(m.effSub) + " Subscription, " + eur(m.effDb) + " Deckungsbeitrag im Monat, " + eur(m.effDb * 12) + " im Jahr.";
+    el("devYear").textContent = eur(m.devYear);
+    el("custValue").textContent = eur(m.custValue);
+    el("runCust").textContent = inf(m.runCust);
+    el("needCust").textContent = inf(m.needCust);
+
+    var box = el("amortMsg");
+    if (m.custValue <= 0){
+      box.className = "warn";
+      box.textContent = "Dieser Zuschnitt trägt sich nicht: Subscription " + eur(m.subMonth) + " gegen Kosten von " + eur(m.costMonth) + " im Monat.";
+    } else if (m.runYear <= 0){
+      box.className = "warn";
+      box.textContent = "Das laufende Geschäft deckt seine Kosten nicht: " + eur(m.effSub) + " gegen " + eur(m.opsCost) + " im Monat. Getragen wird allein über die Dienstleistung beim Start — dafür nötig sind " + inf(m.needCust) + " Kunden über " + S.amortY + " Jahre.";
+    } else if (m.runWith > m.needCust){
+      box.className = "warn";
+      box.textContent = inf(m.needCust) + " Kunden bezahlen Initialkosten und Team über " + S.amortY + " Jahre. Laufend tragen würde das Team erst ein Bestand von " + inf(m.runCust) + " Kunden — es hängt am Neugeschäft.";
+    } else {
+      box.className = "ok";
+      box.textContent = inf(m.needCust) + " Kunden bezahlen Initialkosten und Team über " + S.amortY + " Jahre. Laufend tragen das Team " + inf(m.runCust) + " Bestandskunden, mit " + S.newc + " Abschlüssen im Jahr genügen " + inf(m.runWith) + ".";
+    }
+
+    el("chart").innerHTML = bar(m);
+    var t = ['<tr><th>Jahr</th><th>Kunden</th><th>Umsatz</th><th>Kosten</th><th>Ergebnis</th><th>Rendite</th><th>PT für DL</th></tr>'];
+    m.years.forEach(function(y){
+      t.push('<tr><td>'+y.label+'</td><td>'+num(y.customers)+'</td><td>'+eur(y.rev)+'</td><td>'+eur(y.cost)+'</td>'
+        +'<td class="'+(y.res>=0?"pos":"neg")+'">'+(y.res>=0?"+ ":"− ")+eur(Math.abs(y.res))+'</td>'
+        +'<td class="'+(y.margin>=0.2?"pos":"neg")+'">'+num(y.margin*100)+' %</td>'
+        +'<td>'+num(y.pt)+'</td></tr>');
+    });
+    el("years").innerHTML = t.join("");
+
+    var over = m.years.filter(function(y){ return y.pt > m.capacity; });
+    var last = m.years[m.years.length-1];
+    if (over.length){
+      el("cap").className = "warn";
+      el("cap").textContent = "Kapazität reicht nicht: " + over[0].label + " werden " + num(over[0].pt) + " Personentage allein für Dienstleistung gebraucht, verfügbar sind " + num(m.capacity) + " — und davon soll auch die Produktentwicklung laufen.";
+    } else {
+      el("cap").className = "ok";
+      el("cap").textContent = "Dienstleistung bindet im Jahr " + last.label + " rund " + num(last.pt) + " von " + num(m.capacity) + " Personentagen; der Rest bleibt für Produktentwicklung.";
+    }
+    save();
+  }
+
+  Object.keys(DEFAULTS).forEach(function(k){
+    var input = el(k);
+    if (!input || input.type !== "range") return;
+    input.value = S[k];
+    input.addEventListener("input", function(){
+      var v = parseFloat(input.value);
+      if (k === "tokPrice" && S.model) S.tokPriceAlt = v; else S[k] = v;
+      render();
+    });
+  });
+
+  el("calcBase").addEventListener("click", function(ev){
+    var b = ev.target.closest("button");
+    if (!b) return;
+    S.calcBase = parseInt(b.dataset.v,10);
+    render();
+  });
+
+  el("modelSel").addEventListener("click", function(ev){
+    var b = ev.target.closest("button");
+    if (!b) return;
+    S.model = parseInt(b.dataset.v,10);
+    el("tokPrice").value = S.model ? S.tokPriceAlt : S.tokPrice;
+    render();
+  });
+
+  el("reset").addEventListener("click", function(){
+    S = Object.assign({}, DEFAULTS);
+    Object.keys(DEFAULTS).forEach(function(k){
+      var input = el(k);
+      if (input && input.type === "range") input.value = S[k];
+    });
+    el("tokPrice").value = S.model ? S.tokPriceAlt : S.tokPrice;
+    render();
+  });
+
+  el("tokPrice").value = S.model ? S.tokPriceAlt : S.tokPrice;
+  render();
+})();
+</script>
+</body>
+</html>

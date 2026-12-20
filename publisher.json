@@ -7,7 +7,13 @@
   "navigation": [
     {
       "title": "Über uns",
-      "page": "about"
+      "page": "about",
+      "children": [
+        {
+          "title": "New page",
+          "page": "about/new-page"
+        }
+      ]
     },
     {
       "title": "Wissen",
