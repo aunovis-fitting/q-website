@@ -12,6 +12,27 @@
     {
       "title": "Wissen",
       "page": "knowledge"
+    },
+    {
+      "title": "Q!Manto",
+      "page": "q-manto",
+      "children": [
+        {
+          "title": "Bau",
+          "page": "q-manto/bau",
+          "node": "Bauindustrie"
+        },
+        {
+          "title": "Industrie",
+          "page": "q-manto/industrie",
+          "node": "Industrie"
+        },
+        {
+          "title": "Allgemein",
+          "page": "q-manto/allgemein",
+          "node": "Allgemein"
+        }
+      ]
     }
   ]
 }
