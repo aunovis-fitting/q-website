@@ -38,6 +38,10 @@
           "title": "Allgemein",
           "page": "q-manto/allgemein",
           "node": "Allgemein"
+        },
+        {
+          "title": "New page",
+          "page": "q-manto/new-page"
         }
       ]
     }
