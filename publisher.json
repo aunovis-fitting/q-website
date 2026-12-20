@@ -1,0 +1,17 @@
+{
+  "title": "Intranet",
+  "language": "de",
+  "design": {
+    "theme": "qpublisher-basic"
+  },
+  "navigation": [
+    {
+      "title": "Über uns",
+      "page": "about"
+    },
+    {
+      "title": "Wissen",
+      "page": "knowledge"
+    }
+  ]
+}
