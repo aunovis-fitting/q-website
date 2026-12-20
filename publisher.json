@@ -43,7 +43,10 @@
         },
         {
           "title": "Allgemein",
-          "page": "q-manto/allgemein"
+          "page": "q-manto/allgemein",
+          "nodes": [
+            "Preisstrategie"
+          ]
         },
         {
           "title": "New page",
