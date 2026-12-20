@@ -28,6 +28,20 @@
           "page": "q-manto/bau",
           "nodes": [
             "Bauindustrie"
+          ],
+          "children": [
+            {
+              "title": "New page",
+              "page": "q-manto/bau/new-page"
+            },
+            {
+              "title": "New page 2",
+              "page": "q-manto/bau/new-page-2"
+            },
+            {
+              "title": "New page 3",
+              "page": "q-manto/bau/new-page-3"
+            }
           ]
         },
         {
