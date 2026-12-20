@@ -33,7 +33,13 @@
         },
         {
           "title": "Huhu",
-          "page": "q-manto/huhu"
+          "page": "q-manto/huhu",
+          "children": [
+            {
+              "title": "New page",
+              "page": "q-manto/huhu/new-page"
+            }
+          ]
         },
         {
           "title": "Allgemein",
