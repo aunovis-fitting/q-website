@@ -17,8 +17,7 @@
     },
     {
       "title": "Wissen",
-      "page": "knowledge",
-      "node": "Preisstrategie"
+      "page": "knowledge"
     },
     {
       "title": "Q!Manto",
@@ -26,18 +25,19 @@
       "children": [
         {
           "title": "Bau",
-          "page": "q-manto/bau",
-          "node": "Bauindustrie"
+          "page": "q-manto/bau"
         },
         {
           "title": "Industrie",
-          "page": "q-manto/industrie",
-          "node": "Industrie"
+          "page": "q-manto/industrie"
+        },
+        {
+          "title": "Huhu",
+          "page": "q-manto/huhu"
         },
         {
           "title": "Allgemein",
-          "page": "q-manto/allgemein",
-          "node": "Allgemein"
+          "page": "q-manto/allgemein"
         },
         {
           "title": "New page",
