@@ -26,9 +26,7 @@
         {
           "title": "Bau",
           "page": "q-manto/bau",
-          "nodes": [
-            "Bauindustrie"
-          ],
+          "node": "Bauindustrie",
           "children": [
             {
               "title": "New page",
@@ -46,7 +44,8 @@
         },
         {
           "title": "Industrie",
-          "page": "q-manto/industrie"
+          "page": "q-manto/industrie",
+          "node": "Industrie"
         },
         {
           "title": "Huhu",
@@ -60,10 +59,7 @@
         },
         {
           "title": "Allgemein",
-          "page": "q-manto/allgemein",
-          "nodes": [
-            "Preisstrategie"
-          ]
+          "page": "q-manto/allgemein"
         },
         {
           "title": "New page",
