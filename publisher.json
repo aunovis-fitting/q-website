@@ -84,6 +84,11 @@
           "node": "Bauindustrie"
         }
       ]
+    },
+    {
+      "title": "Aunovis",
+      "page": "aunovis",
+      "node": "aunovis"
     }
   ]
 }
