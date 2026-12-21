@@ -2,7 +2,7 @@
   "title": "Intranet",
   "language": "de",
   "design": {
-    "theme": "qkpublisher-portal"
+    "theme": "aunovis-1"
   },
   "navigation": [
     {
@@ -25,8 +25,8 @@
       "page": "knowledge",
       "children": [
         {
-          "title": "New page",
-          "page": "knowledge/new-page"
+          "title": "Was ist AUNOVIS?",
+          "page": "knowledge/was-ist-aunovis"
         }
       ]
     },
@@ -48,8 +48,8 @@
           "page": "q-manto/huhu",
           "children": [
             {
-              "title": "New page",
-              "page": "q-manto/huhu/new-page"
+              "title": "page1",
+              "page": "q-manto/huhu/page1"
             }
           ]
         },

@@ -1,0 +1,125 @@
+/* Aunovis 1 – design of Q!Klaros Publisher in the style of aunovis.de: anthracite text, magenta accent, green as second
+   colour, condensed upper-case headings, white header with logo, dark hero, picture banners, tiles with arrow links. */
+@font-face { font-family: "Aunovis"; src: url("fonts/aunovis.woff") format("woff"); font-display: swap; }
+
+:root {
+  --magenta: #C00078;
+  --magenta-dark: #9A0060;
+  --green: #5CBC00;
+  --anthracite: #333333;
+  --text: #333333;
+  --muted: #6b6b6b;
+  --line: #e4e4e4;
+  --surface: #ffffff;
+  --band: #f4f4f4;
+  --dark: #262626;
+  --heading: "Aunovis", "DIN Cond Bold", "DIN Condensed", "Bahnschrift SemiBold Condensed", "Bahnschrift", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --body: "DIN Regular", "DIN", "Bahnschrift", "Segoe UI", system-ui, Roboto, sans-serif;
+  --shadow: 0 12px 32px rgba(0, 0, 0, .10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 17px/1.65 var(--body); color: var(--text); background: var(--surface); }
+a { color: var(--magenta); }
+a:hover { color: var(--magenta-dark); }
+h1, h2, h3, h4 { font-family: var(--heading); font-weight: normal; font-stretch: condensed; text-transform: uppercase; letter-spacing: .01em; line-height: 1.1; color: var(--anthracite); }
+h1 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 2.4rem 0 1rem; }
+h2::after { content: ""; display: block; width: 3rem; height: 4px; margin-top: .6rem; background: var(--green); }
+h3 { font-size: 1.35rem; }
+strong { color: var(--anthracite); }
+
+/* Header: white, sticky, logo left, upper-case navigation right */
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 2px 14px rgba(0, 0, 0, .06); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; }
+.brand { display: flex; align-items: center; padding: .8rem 0; text-decoration: none; }
+.brand .logo { display: block; height: 3rem; width: auto; max-width: 16rem; }
+.brand .wordmark { font-family: var(--heading); font-stretch: condensed; font-size: 1.7rem; text-transform: uppercase; color: var(--anthracite); letter-spacing: .02em; }
+.brand .wordmark::first-letter { color: var(--magenta); }
+.topnav ul { list-style: none; margin: 0; padding: 0; }
+.topnav > ul { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+.topnav > ul > li { position: relative; }
+.topnav > ul > li > a { display: block; padding: 1.6rem .9rem 1.4rem; font-family: var(--heading); font-stretch: condensed; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .03em; color: var(--anthracite); text-decoration: none; border-bottom: 3px solid transparent; }
+.topnav > ul > li.active > a, .topnav > ul > li > a:hover { color: var(--magenta); border-bottom-color: var(--magenta); }
+.topnav .dropdown { display: none; position: absolute; right: 0; top: 100%; min-width: 16rem; padding: .5rem 0; background: var(--surface); border-top: 3px solid var(--magenta); box-shadow: var(--shadow); }
+.topnav li:hover > .dropdown, .topnav li:focus-within > .dropdown { display: block; }
+.topnav .dropdown a { display: block; padding: .45rem 1.2rem; color: var(--text); text-decoration: none; }
+.topnav .dropdown a:hover { background: var(--band); color: var(--magenta); }
+.topnav .dropdown ul a { padding-left: 2.2rem; font-size: .92rem; }
+
+/* Hero of the start page */
+.hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(circle at 88% 15%, rgba(192, 0, 120, .55), transparent 42%), radial-gradient(circle at 70% 110%, rgba(92, 188, 0, .35), transparent 40%), linear-gradient(120deg, #1d1d1d, var(--anthracite)); }
+.hero.with-picture { background: linear-gradient(90deg, rgba(20, 20, 20, .88), rgba(20, 20, 20, .35)), var(--picture) center / cover no-repeat; }
+.hero-inner { position: relative; z-index: 1; max-width: 80rem; margin: 0 auto; padding: 6rem 1.5rem 6.5rem; }
+.hero h1 { max-width: 48rem; margin: 0; color: #fff; font-size: clamp(2.6rem, 6vw, 4.2rem); }
+.hero .lead { max-width: 40rem; margin: 1.2rem 0 0; font-size: 1.3rem; opacity: .92; }
+.hero .accent { position: absolute; right: -6rem; bottom: -3rem; width: 26rem; height: 9rem; background: var(--magenta); transform: skewX(-24deg); opacity: .9; }
+.hero .accent::after { content: ""; position: absolute; left: -2.2rem; top: 0; width: 1.4rem; height: 100%; background: var(--green); }
+.button { display: inline-flex; align-items: center; gap: .6rem; margin-top: 2rem; padding: .85rem 1.6rem; font-family: var(--heading); font-stretch: condensed; font-size: 1.1rem; text-transform: uppercase; letter-spacing: .04em; color: #fff; background: var(--magenta); border: 0; text-decoration: none; transition: background .15s, transform .15s; }
+.button:hover { color: #fff; background: var(--magenta-dark); transform: translateX(2px); }
+.is-home .content > h1:first-child { display: none; }
+
+/* Page banner with the page picture */
+.banner { position: relative; color: #fff; background: linear-gradient(120deg, #1d1d1d, var(--anthracite)); border-bottom: 5px solid var(--magenta); }
+.banner.with-picture { background: linear-gradient(90deg, rgba(20, 20, 20, .88), rgba(20, 20, 20, .3)), var(--picture) center / cover no-repeat; }
+.banner-inner { max-width: 80rem; margin: 0 auto; padding: 2.4rem 1.5rem 2.6rem; }
+.banner.with-picture .banner-inner { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+.banner h1 { margin: .3rem 0 0; color: #fff; font-size: clamp(2rem, 4vw, 3rem); }
+.banner .lead { max-width: 46rem; margin: .6rem 0 0; font-size: 1.15rem; opacity: .9; }
+.banner .credit { position: absolute; right: .8rem; bottom: .4rem; font-size: .72rem; opacity: .7; }
+.breadcrumbs { font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; opacity: .8; }
+.breadcrumbs a { color: inherit; text-decoration: none; }
+.breadcrumbs a:hover { color: #fff; text-decoration: underline; }
+
+/* Layout and section navigation */
+.layout { flex: 1 0 auto; display: flex; gap: 3rem; width: 100%; max-width: 80rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+main { flex: 1; min-width: 0; }
+.sidenav { flex: 0 0 16rem; align-self: flex-start; position: sticky; top: 6rem; padding: 1rem 0; border-left: 3px solid var(--green); font-size: .95rem; }
+.sidenav ul { list-style: none; margin: 0; padding: 0 0 0 1rem; }
+.sidenav a { display: block; padding: .25rem .8rem; color: var(--text); text-decoration: none; }
+.sidenav a:hover { color: var(--magenta); }
+.sidenav a.active { color: var(--magenta); font-weight: 700; }
+.sidenav .section-title { font-family: var(--heading); font-stretch: condensed; font-size: 1.2rem; text-transform: uppercase; color: var(--anthracite); }
+
+/* Content */
+.content { max-width: 56rem; }
+.home .content { max-width: none; }
+.content img { max-width: 100%; height: auto; }
+.content blockquote { margin: 1.5rem 0; padding: .6rem 1.2rem; border-left: 4px solid var(--magenta); background: var(--band); }
+.content table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; }
+.content th, .content td { padding: .55rem .8rem; border-bottom: 1px solid var(--line); text-align: left; }
+.content th { font-family: var(--heading); font-stretch: condensed; text-transform: uppercase; font-weight: normal; border-bottom: 2px solid var(--anthracite); }
+.content pre { overflow-x: auto; padding: 1rem; background: var(--band); }
+.content code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+.meta { color: var(--muted); font-size: .9rem; }
+.broken-link, .missing-image { color: var(--muted); text-decoration: line-through; }
+
+/* Tiles (shortcode qk-tiles of Q!Klaros Publisher) in the look of the service tiles of aunovis.de */
+.content .qk-tiles { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.6rem; margin: 2rem 0; }
+.content .qk-tile { border: 0; border-radius: 0; background: var(--surface); box-shadow: 0 4px 18px rgba(0, 0, 0, .08); border-top: 4px solid var(--green); }
+.content .qk-tile:hover, .content .qk-tile:focus-visible { border-top-color: var(--magenta); box-shadow: var(--shadow); transform: translateY(-3px); }
+.content .qk-tile-body { padding: 1.1rem 1.2rem 1.4rem; }
+.content .qk-tile-title { font-family: var(--heading); font-stretch: condensed; font-size: 1.35rem; font-weight: normal; text-transform: uppercase; color: var(--anthracite); }
+.content .qk-tile-title::after { content: " →"; color: var(--magenta); }
+.content .qk-tile-kind { color: var(--green); opacity: 1; font-weight: 700; }
+.content .qk-tile-text { color: var(--muted); opacity: 1; }
+
+/* Footer */
+.site-footer { color: #d6d6d6; background: var(--dark); border-top: 5px solid var(--green); }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 3rem; max-width: 80rem; margin: 0 auto; padding: 2.2rem 1.5rem; }
+.site-footer .brand .wordmark { color: #fff; }
+.site-footer .brand .logo { height: 2.4rem; filter: brightness(0) invert(1); }
+.site-footer nav ul { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; list-style: none; margin: 0; padding: 0; }
+.site-footer nav a { color: #d6d6d6; text-decoration: none; font-family: var(--heading); font-stretch: condensed; text-transform: uppercase; letter-spacing: .03em; }
+.site-footer nav a:hover { color: #fff; }
+.site-footer .copy { margin: 0 0 0 auto; font-size: .85rem; opacity: .75; }
+
+@media (max-width: 860px) {
+  .bar { flex-direction: column; align-items: flex-start; gap: 0; }
+  .topnav > ul { justify-content: flex-start; }
+  .topnav > ul > li > a { padding: .6rem .8rem .5rem 0; }
+  .layout { flex-direction: column; gap: 1.5rem; }
+  .sidenav { position: static; flex-basis: auto; }
+  .hero-inner { padding: 3.5rem 1.5rem 4rem; }
+  .hero .accent { width: 14rem; height: 5rem; }
+}
