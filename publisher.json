@@ -3,7 +3,8 @@
   "language": "de",
   "design": {
     "theme": "aunovis-1",
-    "logo": "logo.png"
+    "logo": "logo.png",
+    "imageStyle": "symbol"
   },
   "navigation": [
     {
@@ -20,8 +21,8 @@
       },
       "children": [
         {
-          "title": "New page 3",
-          "page": "about/new-page-3"
+          "title": "Newpage 3",
+          "page": "about/newpage-3"
         }
       ]
     },
