@@ -2,7 +2,8 @@
   "title": "Intranet",
   "language": "de",
   "design": {
-    "theme": "aunovis-1"
+    "theme": "aunovis-1",
+    "logo": "logo.png"
   },
   "navigation": [
     {
