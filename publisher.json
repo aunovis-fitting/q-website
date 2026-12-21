@@ -1,5 +1,11 @@
 {
   "title": "Intranet",
+  "start": {
+    "picture": {
+      "file": "ai-start.svg",
+      "author": "Claude (AI)"
+    }
+  },
   "language": "de",
   "design": {
     "theme": "aunovis-1",
@@ -10,7 +16,11 @@
     {
       "title": "Allgemein",
       "page": "allgemein",
-      "node": "Allgemein"
+      "node": "Allgemein",
+      "picture": {
+        "file": "ai-allgemein.svg",
+        "author": "Claude (AI)"
+      }
     },
     {
       "title": "Über uns",
@@ -22,7 +32,11 @@
       "children": [
         {
           "title": "Newpage 3",
-          "page": "about/newpage-3"
+          "page": "about/newpage-3",
+          "picture": {
+            "file": "ai-about-newpage-3.svg",
+            "author": "Claude (AI)"
+          }
         }
       ]
     },
@@ -36,13 +50,21 @@
       "children": [
         {
           "title": "Was ist AUNOVIS 2?",
-          "page": "knowledge/was-ist-aunovis-2"
+          "page": "knowledge/was-ist-aunovis-2",
+          "picture": {
+            "file": "ai-knowledge-was-ist-aunovis-2.svg",
+            "author": "Claude (AI)"
+          }
         }
       ]
     },
     {
       "title": "Q!Manto",
       "page": "q-manto",
+      "picture": {
+        "file": "ai-q-manto.svg",
+        "author": "Claude (AI)"
+      },
       "children": [
         {
           "title": "Preisstrategie",
@@ -64,6 +86,10 @@
         {
           "title": "Huhu",
           "page": "q-manto/huhu",
+          "picture": {
+            "file": "ai-q-manto-huhu.svg",
+            "author": "Claude (AI)"
+          },
           "children": [
             {
               "title": "page1",
@@ -73,11 +99,7 @@
                 "author": "Claude (AI)"
               }
             }
-          ],
-          "picture": {
-            "file": "ai-q-manto-huhu.svg",
-            "author": "Claude (AI)"
-          }
+          ]
         },
         {
           "title": "Allgemein",
@@ -120,16 +142,16 @@
             "author": "Claude (AI)"
           }
         }
-      ],
-      "picture": {
-        "file": "ai-q-manto.svg",
-        "author": "Claude (AI)"
-      }
+      ]
     },
     {
       "title": "Aunovis",
       "page": "aunovis",
-      "node": "aunovis"
+      "node": "aunovis",
+      "picture": {
+        "file": "ai-aunovis.svg",
+        "author": "Claude (AI)"
+      }
     }
   ]
 }

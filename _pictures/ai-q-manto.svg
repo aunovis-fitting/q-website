@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
-  <rect width="1600" height="900" fill="#F4F4F4"/>
-  <circle cx="800" cy="450" r="320" fill="#F7E1EE"/>
-  <path fill="#C00078" d="M660,290 h280 a60,60 0 0 1 60,60 v150 a60,60 0 0 1 -60,60 h-170 l-90,75 v-75 h-20 a60,60 0 0 1 -60,-60 v-150 a60,60 0 0 1 60,-60z"/>
-  <path fill="#FFFFFF" d="M800,345 Q812,413 880,425 Q812,437 800,505 Q788,437 720,425 Q788,413 800,345Z"/>
-  <path fill="#5CBC00" d="M1040,240 Q1046,274 1080,280 Q1046,286 1040,320 Q1034,286 1000,280 Q1034,274 1040,240Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><rect width="1600" height="900" fill="#F4F4F4"/><circle cx="800" cy="450" r="315" fill="#F8E1EE"/><rect x="590" y="270" width="420" height="310" rx="80" fill="#C00078" /><polygon points="680,560 650,665 790,570" fill="#C00078" stroke="#C00078" stroke-width="28" stroke-linejoin="round" stroke-linecap="round"/><path d="M800 330 Q813 412 885 425 Q813 438 800 520 Q787 438 715 425 Q787 412 800 330 Z" fill="#FFFFFF"/><path d="M915 320 Q920 348 945 353 Q920 358 915 386 Q910 358 885 353 Q910 348 915 320 Z" fill="#FFFFFF"/></svg>

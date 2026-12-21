@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
-  <rect width="1600" height="900" fill="#F4F4F4"/>
-  <circle cx="800" cy="450" r="320" fill="#F7E1EE"/>
-  <rect x="680" y="250" width="28" height="420" rx="14" fill="#333333"/>
-  <path fill="#C00078" stroke="#C00078" stroke-width="20" stroke-linejoin="round" d="M708,270 C800,225 860,315 960,270 V450 C860,495 800,405 708,450Z"/>
-  <circle cx="694" cy="242" r="30" fill="#5CBC00"/>
-  <ellipse cx="694" cy="672" rx="110" ry="20" fill="#E58BBF"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><rect width="1600" height="900" fill="#F4F4F4"/><circle cx="800" cy="450" r="315" fill="#F8E1EE"/><polygon points="620,230 800,230 880,310 880,590 620,590" fill="#E07AB6" stroke="#E07AB6" stroke-width="28" stroke-linejoin="round" stroke-linecap="round"/><polygon points="800,230 880,310 800,310" fill="#F2B8DA" stroke="#F2B8DA" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/><polygon points="720,300 900,300 980,380 980,660 720,660" fill="#C00078" stroke="#C00078" stroke-width="28" stroke-linejoin="round" stroke-linecap="round"/><polygon points="900,300 980,380 900,380" fill="#E07AB6" stroke="#E07AB6" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/><path d="M770 440 H930" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/><path d="M770 500 H930" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/><path d="M770 560 H870" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/></svg>
