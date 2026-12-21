@@ -28,6 +28,10 @@
     {
       "title": "Wissen",
       "page": "knowledge",
+      "picture": {
+        "file": "ai-knowledge.svg",
+        "author": "Claude (AI)"
+      },
       "children": [
         {
           "title": "Was ist AUNOVIS 2?",
