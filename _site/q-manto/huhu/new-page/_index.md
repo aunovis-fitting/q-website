@@ -1,3 +1,3 @@
 ---
-title: "New page"
+title: "page1"
 ---

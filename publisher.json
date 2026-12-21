@@ -2,7 +2,7 @@
   "title": "Intranet",
   "language": "de",
   "design": {
-    "theme": "qkpublisher-basic"
+    "theme": "qkpublisher-portal"
   },
   "navigation": [
     {
@@ -41,14 +41,7 @@
         },
         {
           "title": "Industrie",
-          "page": "q-manto/industrie",
-          "children": [
-            {
-              "title": "Bauindustrie",
-              "page": "q-manto/industrie/bauindustrie",
-              "node": "Bauindustrie"
-            }
-          ]
+          "page": "q-manto/industrie"
         },
         {
           "title": "Huhu",
@@ -75,6 +68,11 @@
         {
           "title": "New page 2",
           "page": "q-manto/new-page-2-2"
+        },
+        {
+          "title": "Bauindustrie",
+          "page": "q-manto/bauindustrie",
+          "node": "Bauindustrie"
         }
       ]
     }
