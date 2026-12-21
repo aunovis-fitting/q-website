@@ -12,6 +12,7 @@
   --line: #e4e4e4;
   --surface: #ffffff;
   --band: #f4f4f4;
+  --page: #f3f2f1;
   --dark: #262626;
   --heading: "Aunovis", "DIN Cond Bold", "DIN Condensed", "Bahnschrift SemiBold Condensed", "Bahnschrift", "Roboto Condensed", "Arial Narrow", sans-serif;
   --body: "DIN Regular", "DIN", "Bahnschrift", "Segoe UI", system-ui, Roboto, sans-serif;
@@ -29,23 +30,35 @@ h2::after { content: ""; display: block; width: 3rem; height: 4px; margin-top: .
 h3 { font-size: 1.35rem; }
 strong { color: var(--anthracite); }
 
-/* Header: white, sticky, logo left, upper-case navigation right */
-.site-header { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 2px 14px rgba(0, 0, 0, .06); }
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; }
-.brand { display: flex; align-items: center; padding: .8rem 0; text-decoration: none; }
-.brand .logo { display: block; height: 3rem; width: auto; max-width: 16rem; }
-.brand .wordmark { font-family: var(--heading); font-stretch: condensed; font-size: 1.7rem; text-transform: uppercase; color: var(--anthracite); letter-spacing: .02em; }
+/* Header in the manner of a SharePoint intranet: white suite bar with the logo, a white card on a light grey page with
+   the hub navigation (menu) and the site head (big mark and name of the area), then the page. */
+body { background: var(--page); }
+.suite-bar { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.suite-inner { display: flex; align-items: center; height: 3.25rem; padding: 0 1.25rem; }
+.brand { display: flex; align-items: center; text-decoration: none; }
+.brand .logo { display: block; height: 1.9rem; width: auto; max-width: 14rem; }
+.brand .wordmark { font-family: var(--heading); font-stretch: condensed; font-size: 1.35rem; text-transform: uppercase; color: var(--anthracite); letter-spacing: .12em; }
 .brand .wordmark::first-letter { color: var(--magenta); }
+.shell { flex: 1 0 auto; padding: 1rem 1rem 2rem 1rem; }
+.card { max-width: 92rem; margin: 0 auto; background: var(--surface); border-radius: 6px; box-shadow: 0 1.6px 3.6px rgba(0, 0, 0, .13), 0 .3px .9px rgba(0, 0, 0, .11); overflow: hidden; }
+.site-header { background: var(--surface); }
+.topnav { border-bottom: 1px solid var(--line); padding: 0 1.5rem; }
 .topnav ul { list-style: none; margin: 0; padding: 0; }
-.topnav > ul { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+.topnav > ul { display: flex; flex-wrap: wrap; gap: 0 .4rem; }
 .topnav > ul > li { position: relative; }
-.topnav > ul > li > a { display: block; padding: 1.6rem .9rem 1.4rem; font-family: var(--heading); font-stretch: condensed; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .03em; color: var(--anthracite); text-decoration: none; border-bottom: 3px solid transparent; }
-.topnav > ul > li.active > a, .topnav > ul > li > a:hover { color: var(--magenta); border-bottom-color: var(--magenta); }
-.topnav .dropdown { display: none; position: absolute; right: 0; top: 100%; min-width: 16rem; padding: .5rem 0; background: var(--surface); border-top: 3px solid var(--magenta); box-shadow: var(--shadow); }
+.topnav > ul > li > a { display: block; padding: .8rem .9rem .7rem; font-size: 1rem; color: #605e5c; text-decoration: none; border-bottom: 2px solid transparent; }
+.topnav > ul > li > a:hover { color: var(--anthracite); background: var(--page); }
+.topnav > ul > li.active > a { color: var(--anthracite); border-bottom-color: var(--green); }
+.topnav .dropdown { display: none; position: absolute; left: 0; top: 100%; z-index: 30; min-width: 16rem; padding: .4rem 0; background: var(--surface); border-radius: 4px; box-shadow: var(--shadow); }
 .topnav li:hover > .dropdown, .topnav li:focus-within > .dropdown { display: block; }
 .topnav .dropdown a { display: block; padding: .45rem 1.2rem; color: var(--text); text-decoration: none; }
-.topnav .dropdown a:hover { background: var(--band); color: var(--magenta); }
+.topnav .dropdown a:hover { background: var(--page); }
 .topnav .dropdown ul a { padding-left: 2.2rem; font-size: .92rem; }
+.site-head { display: flex; align-items: center; gap: 1.8rem; padding: 1.6rem 2.5rem; }
+.mark { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 5.5rem; height: 5.5rem; text-decoration: none; }
+.mark img { max-width: 100%; max-height: 100%; }
+.mark .initial { display: flex; align-items: center; justify-content: center; width: 4.5rem; height: 4.5rem; border-radius: 4px; font-family: var(--heading); font-size: 2.6rem; text-transform: uppercase; color: #fff; background: var(--magenta); }
+.site-name { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 600; color: var(--anthracite); }
 
 /* Hero of the start page */
 .hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(circle at 88% 15%, rgba(192, 0, 120, .55), transparent 42%), radial-gradient(circle at 70% 110%, rgba(92, 188, 0, .35), transparent 40%), linear-gradient(120deg, #1d1d1d, var(--anthracite)); }
@@ -72,14 +85,18 @@ strong { color: var(--anthracite); }
 .breadcrumbs a:hover { color: #fff; text-decoration: underline; }
 
 /* Layout and section navigation */
-.layout { flex: 1 0 auto; display: flex; gap: 3rem; width: 100%; max-width: 80rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+.layout { flex: 1 0 auto; display: flex; gap: 3rem; width: 100%; padding: 2.5rem 2.5rem 4rem 1.5rem; }
 main { flex: 1; min-width: 0; }
-.sidenav { flex: 0 0 16rem; align-self: flex-start; position: sticky; top: 6rem; padding: 1rem 0; border-left: 3px solid var(--green); font-size: .95rem; }
-.sidenav ul { list-style: none; margin: 0; padding: 0 0 0 1rem; }
-.sidenav a { display: block; padding: .25rem .8rem; color: var(--text); text-decoration: none; }
-.sidenav a:hover { color: var(--magenta); }
-.sidenav a.active { color: var(--magenta); font-weight: 700; }
-.sidenav .section-title { font-family: var(--heading); font-stretch: condensed; font-size: 1.2rem; text-transform: uppercase; color: var(--anthracite); }
+.sidenav { flex: 0 0 15.5rem; align-self: stretch; margin: -2.5rem 0 -4rem -1.5rem; padding: .5rem 0 2rem; border-right: 1px solid var(--line); font-size: 1rem; }
+.sidenav ul { list-style: none; margin: 0; padding: 0; }
+.sidenav ul ul a { padding-left: 2.6rem; font-size: .93rem; }
+.sidenav ul ul ul a { padding-left: 3.6rem; }
+.sidenav a { position: relative; display: block; padding: .7rem 1rem .7rem 2.2rem; color: var(--text); text-decoration: none; border-left: 3px solid transparent; }
+.sidenav a:hover { background: var(--page); }
+.sidenav a.active { font-weight: 600; background: var(--page); border-left-color: var(--green); }
+.sidenav .section > a::before { content: "›"; position: absolute; left: .9rem; color: var(--muted); transition: transform .15s; }
+.sidenav .section.open > a::before { transform: rotate(90deg); }
+.sidenav .section-title { font-weight: 600; }
 
 /* Content */
 .content { max-width: 56rem; }
@@ -115,11 +132,12 @@ main { flex: 1; min-width: 0; }
 .site-footer .copy { margin: 0 0 0 auto; font-size: .85rem; opacity: .75; }
 
 @media (max-width: 860px) {
-  .bar { flex-direction: column; align-items: flex-start; gap: 0; }
-  .topnav > ul { justify-content: flex-start; }
-  .topnav > ul > li > a { padding: .6rem .8rem .5rem 0; }
+  .shell { padding: 0; }
+  .card { border-radius: 0; }
+  .site-head { padding: 1rem 1.5rem; gap: 1rem; }
+  .mark { width: 3.5rem; height: 3.5rem; }
   .layout { flex-direction: column; gap: 1.5rem; }
-  .sidenav { position: static; flex-basis: auto; }
+  .sidenav { margin: -1rem -1.5rem 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .hero-inner { padding: 3.5rem 1.5rem 4rem; }
   .hero .accent { width: 14rem; height: 5rem; }
 }
