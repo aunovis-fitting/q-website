@@ -1,60 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#333333"/>
-      <stop offset="1" stop-color="#262626"/>
-    </linearGradient>
-    <linearGradient id="magenta" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#C00078"/>
-      <stop offset="1" stop-color="#7A004D"/>
-    </linearGradient>
-    <linearGradient id="green" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#5CBC00"/>
-      <stop offset="1" stop-color="#A4DC66"/>
-    </linearGradient>
-    <linearGradient id="grey" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#F4F4F4" stop-opacity="0"/>
-      <stop offset="1" stop-color="#F4F4F4" stop-opacity=".35"/>
-    </linearGradient>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="40"/>
-    </filter>
-    <rect id="layer" width="520" height="90" rx="45"/>
-  </defs>
+  <rect width="1600" height="900" fill="#F4F4F4"/>
 
-  <rect width="1600" height="900" fill="url(#bg)"/>
+  <!-- soft tinted circle behind the pictogram -->
+  <circle cx="800" cy="460" r="310" fill="#F6DDEB"/>
 
-  <!-- soft glow behind the centre -->
-  <circle cx="820" cy="450" r="260" fill="#C00078" opacity=".25" filter="url(#soft)"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- light bulb: an idea rising from the book -->
+    <g stroke="#C00078" stroke-width="20" fill="none">
+      <line x1="800" y1="198" x2="800" y2="222"/>
+      <line x1="712" y1="240" x2="730" y2="256"/>
+      <line x1="888" y1="240" x2="870" y2="256"/>
+      <line x1="680" y1="318" x2="704" y2="318"/>
+      <line x1="920" y1="318" x2="896" y2="318"/>
+    </g>
+    <circle cx="800" cy="318" r="62" fill="#C00078"/>
+    <rect x="774" y="362" width="52" height="28" rx="10" fill="#C00078"/>
+    <path d="M778,330 L792,306 L808,330 L822,306" fill="none" stroke="#FFFFFF" stroke-width="10"/>
 
-  <!-- diagonal bands: streams of knowledge flowing in -->
-  <polygon points="0,760 0,640 760,330 840,410" fill="url(#grey)" opacity=".6"/>
-  <polygon points="1600,180 1600,300 900,520 840,430" fill="url(#grey)" opacity=".6"/>
-  <polygon points="140,0 300,0 820,430 760,470" fill="#5CBC00" opacity=".18"/>
+    <!-- cover of the open book -->
+    <path d="M548,450 L548,628 C650,612 740,624 800,660 C860,624 950,612 1052,628 L1052,450"
+          fill="none" stroke="#C00078" stroke-width="22"/>
 
-  <!-- stacked layers: collections gathered into one -->
-  <g transform="translate(560 300) rotate(-18 260 45)">
-    <use href="#layer" fill="#F4F4F4" opacity=".14"/>
+    <!-- left and right pages -->
+    <path d="M786,446 C730,416 660,406 582,418 L582,600 C660,590 730,600 786,628 Z"
+          fill="#C00078" stroke="#C00078" stroke-width="20"/>
+    <path d="M814,446 C870,416 940,406 1018,418 L1018,600 C940,590 870,600 814,628 Z"
+          fill="#C00078" stroke="#C00078" stroke-width="20"/>
+
+    <!-- lines of text on the pages -->
+    <g stroke="#FFFFFF" stroke-width="12" fill="none" opacity=".9">
+      <path d="M626,466 C670,460 712,466 748,480"/>
+      <path d="M626,512 C670,506 712,512 748,526"/>
+      <path d="M626,558 C660,553 690,556 716,564"/>
+      <path d="M852,480 C888,466 930,460 974,466"/>
+      <path d="M852,526 C888,512 930,506 974,512"/>
+      <path d="M884,564 C910,556 940,553 974,558"/>
+    </g>
   </g>
-  <g transform="translate(540 390) rotate(-18 260 45)">
-    <use href="#layer" fill="#F4F4F4" opacity=".22"/>
-  </g>
-  <g transform="translate(520 480) rotate(-18 260 45)">
-    <use href="#layer" fill="url(#green)" opacity=".7"/>
-  </g>
-
-  <!-- central focus -->
-  <circle cx="820" cy="450" r="170" fill="url(#magenta)" opacity=".85"/>
-  <circle cx="900" cy="380" r="95" fill="url(#green)" opacity=".75"/>
-  <circle cx="740" cy="530" r="60" fill="#F4F4F4" opacity=".6"/>
-
-  <!-- small polygons: individual pieces of knowledge -->
-  <polygon points="430,250 490,215 520,280" fill="#C00078" opacity=".8"/>
-  <polygon points="1130,610 1200,580 1180,660" fill="#5CBC00" opacity=".8"/>
-  <polygon points="1100,240 1150,260 1115,300" fill="#F4F4F4" opacity=".6"/>
-  <polygon points="400,600 445,640 395,665" fill="#F4F4F4" opacity=".5"/>
-  <circle cx="1220" cy="420" r="22" fill="#C00078" opacity=".7"/>
-  <circle cx="360" cy="440" r="16" fill="#5CBC00" opacity=".75"/>
-  <circle cx="610" cy="200" r="10" fill="#F4F4F4" opacity=".7"/>
-  <circle cx="1010" cy="700" r="12" fill="#F4F4F4" opacity=".6"/>
 </svg>

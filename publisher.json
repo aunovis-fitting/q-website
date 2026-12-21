@@ -47,11 +47,19 @@
         {
           "title": "Preisstrategie",
           "page": "q-manto/preisstrategie",
-          "node": "Preisstrategie"
+          "node": "Preisstrategie",
+          "picture": {
+            "file": "ai-q-manto-preisstrategie.svg",
+            "author": "Claude (AI)"
+          }
         },
         {
           "title": "Industrie",
-          "page": "q-manto/industrie"
+          "page": "q-manto/industrie",
+          "picture": {
+            "file": "ai-q-manto-industrie.svg",
+            "author": "Claude (AI)"
+          }
         },
         {
           "title": "Huhu",
@@ -59,32 +67,64 @@
           "children": [
             {
               "title": "page1",
-              "page": "q-manto/huhu/page1"
+              "page": "q-manto/huhu/page1",
+              "picture": {
+                "file": "ai-q-manto-huhu-page1.svg",
+                "author": "Claude (AI)"
+              }
             }
-          ]
+          ],
+          "picture": {
+            "file": "ai-q-manto-huhu.svg",
+            "author": "Claude (AI)"
+          }
         },
         {
           "title": "Allgemein",
-          "page": "q-manto/allgemein"
+          "page": "q-manto/allgemein",
+          "picture": {
+            "file": "ai-q-manto-allgemein.svg",
+            "author": "Claude (AI)"
+          }
         },
         {
           "title": "New page",
-          "page": "q-manto/new-page"
+          "page": "q-manto/new-page",
+          "picture": {
+            "file": "ai-q-manto-new-page.svg",
+            "author": "Claude (AI)"
+          }
         },
         {
           "title": "New page",
-          "page": "q-manto/new-page-2"
+          "page": "q-manto/new-page-2",
+          "picture": {
+            "file": "ai-q-manto-new-page-2.svg",
+            "author": "Claude (AI)"
+          }
         },
         {
           "title": "New page 2",
-          "page": "q-manto/new-page-2-2"
+          "page": "q-manto/new-page-2-2",
+          "picture": {
+            "file": "ai-q-manto-new-page-2-2.svg",
+            "author": "Claude (AI)"
+          }
         },
         {
           "title": "Bauindustrie",
           "page": "q-manto/bauindustrie",
-          "node": "Bauindustrie"
+          "node": "Bauindustrie",
+          "picture": {
+            "file": "ai-q-manto-bauindustrie.svg",
+            "author": "Claude (AI)"
+          }
         }
-      ]
+      ],
+      "picture": {
+        "file": "ai-q-manto.svg",
+        "author": "Claude (AI)"
+      }
     },
     {
       "title": "Aunovis",
