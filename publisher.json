@@ -24,25 +24,6 @@
       "page": "q-manto",
       "children": [
         {
-          "title": "Bau",
-          "page": "q-manto/bau",
-          "node": "Bauindustrie",
-          "children": [
-            {
-              "title": "New page",
-              "page": "q-manto/bau/new-page"
-            },
-            {
-              "title": "New page 2",
-              "page": "q-manto/bau/new-page-2"
-            },
-            {
-              "title": "New page 3",
-              "page": "q-manto/bau/new-page-3"
-            }
-          ]
-        },
-        {
           "title": "Industrie",
           "page": "q-manto/industrie",
           "node": "Industrie"
@@ -64,8 +45,25 @@
         {
           "title": "New page",
           "page": "q-manto/new-page"
+        },
+        {
+          "title": "New page",
+          "page": "q-manto/new-page-2"
+        },
+        {
+          "title": "New page 2",
+          "page": "q-manto/new-page-2-2"
+        },
+        {
+          "title": "New page 3",
+          "page": "q-manto/new-page-3"
         }
       ]
+    },
+    {
+      "title": "Bauindustrie",
+      "page": "bauindustrie",
+      "node": "Bauindustrie"
     }
   ]
 }
