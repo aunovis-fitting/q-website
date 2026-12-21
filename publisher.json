@@ -2,31 +2,53 @@
   "title": "Intranet",
   "language": "de",
   "design": {
-    "theme": "qpublisher-basic"
+    "theme": "qkpublisher-basic"
   },
   "navigation": [
+    {
+      "title": "Allgemein",
+      "page": "allgemein",
+      "node": "Allgemein"
+    },
     {
       "title": "Über uns",
       "page": "about",
       "children": [
         {
-          "title": "New page",
-          "page": "about/new-page"
+          "title": "New page 3",
+          "page": "about/new-page-3"
         }
       ]
     },
     {
       "title": "Wissen",
-      "page": "knowledge"
+      "page": "knowledge",
+      "children": [
+        {
+          "title": "New page",
+          "page": "knowledge/new-page"
+        }
+      ]
     },
     {
       "title": "Q!Manto",
       "page": "q-manto",
       "children": [
         {
+          "title": "Preisstrategie",
+          "page": "q-manto/preisstrategie",
+          "node": "Preisstrategie"
+        },
+        {
           "title": "Industrie",
           "page": "q-manto/industrie",
-          "node": "Industrie"
+          "children": [
+            {
+              "title": "Bauindustrie",
+              "page": "q-manto/industrie/bauindustrie",
+              "node": "Bauindustrie"
+            }
+          ]
         },
         {
           "title": "Huhu",
@@ -53,17 +75,8 @@
         {
           "title": "New page 2",
           "page": "q-manto/new-page-2-2"
-        },
-        {
-          "title": "New page 3",
-          "page": "q-manto/new-page-3"
         }
       ]
-    },
-    {
-      "title": "Bauindustrie",
-      "page": "bauindustrie",
-      "node": "Bauindustrie"
     }
   ]
 }

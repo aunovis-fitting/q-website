@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><!-- Q!Klaros Publisher: frame support --><style>:where(body){margin:0;font-family:var(--qk-font,system-ui,sans-serif);color:var(--qk-color,CanvasText);line-height:1.5}:where(a){color:var(--qk-link,LinkText)}</style><script>(function(){if(window.parent===window)return;var last=0;function report(){var h=Math.ceil(document.documentElement.getBoundingClientRect().height);if(h&&h!==last){last=h;parent.postMessage({qmFrame:1,height:h},"*")}}addEventListener("message",function(e){var d=e.data;if(e.source!==parent||!d||d.qmStyle!==1)return;var s=document.documentElement.style;["font","color","link"].forEach(function(k){if(typeof d[k]==="string"&&d[k].length<300)s.setProperty("--qk-"+k,d[k])});report()});addEventListener("load",report);addEventListener("resize",report);if(window.ResizeObserver)new ResizeObserver(report).observe(document.documentElement);else setInterval(report,500);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Q!Manto Preismodell — Rechner</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --page:#F7F8F8; --card:#FFFFFF; --text:#15262B; --muted:#6B7B7A; --line:#DDE3E2;
+  --accent:#D98E2B; --teal:#3E7C78; --red:#A8443B; --tint:#EEF2F1; --field:#FFFBEB; --fieldline:#E3C77A;
+  --shadow:0 1px 2px rgba(21,38,43,.06), 0 4px 16px rgba(21,38,43,.05);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#101A1D; --card:#18262A; --text:#E9EEED; --muted:#93A3A2; --line:#2B3B3F;
+    --accent:#E8A552; --teal:#5DAFA9; --red:#D97A6F; --tint:#1E2F33; --field:#2A2616; --fieldline:#6B5B2A;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#101A1D; --card:#18262A; --text:#E9EEED; --muted:#93A3A2; --line:#2B3B3F;
+  --accent:#E8A552; --teal:#5DAFA9; --red:#D97A6F; --tint:#1E2F33; --field:#2A2616; --fieldline:#6B5B2A;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+*{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--page); color:var(--text); font-family:"Inter","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif; font-size:15px; line-height:1.55}
+.wrap{max-width:1240px; margin:0 auto; padding:26px 18px 56px}
+header{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline; justify-content:space-between; margin-bottom:20px}
+h1{font-size:22px; font-weight:600; margin:0}
+.sub{color:var(--muted); font-size:14px; margin:4px 0 0; max-width:70ch}
+button.reset{background:none; border:1px solid var(--line); color:var(--muted); border-radius:8px; padding:7px 14px; font:inherit; font-size:13px; cursor:pointer}
+button.reset:hover{color:var(--text); border-color:var(--muted)}
+.panel{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:var(--shadow); margin-bottom:18px}
+.panel h2{font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; font-weight:600}
+.cols{display:grid; grid-template-columns:minmax(300px,390px) 1fr; gap:18px; align-items:start}
+@media (max-width:900px){ .cols{grid-template-columns:1fr} }
+table{width:100%; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums}
+th,td{text-align:right; padding:6px 7px; border-bottom:1px solid var(--line); vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+th:nth-child(2),td:nth-child(2){text-align:left}
+th{font-size:11.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); font-weight:600}
+tr.sum td{border-top:2px solid var(--line); border-bottom:none; font-weight:700; padding-top:9px}
+tr.off td:not(.keep){opacity:.45}
+input.cell{width:84px; text-align:right; font:inherit; font-size:13.5px; font-variant-numeric:tabular-nums; background:var(--field); border:1px solid var(--fieldline); border-radius:6px; padding:3px 6px; color:var(--text)}
+input[type=checkbox]{width:17px; height:17px; accent-color:var(--teal); margin:0}
+.ctrl{margin-bottom:16px}
+.ctrl:last-child{margin-bottom:2px}
+.ctrl .row{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:5px}
+.ctrl label{font-size:14px}
+.ctrl .val{font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap}
+.ctrl .hint{font-size:12px; color:var(--muted); margin-top:3px}
+input[type=range]{width:100%; accent-color:var(--teal); height:22px; margin:0}
+.seg{display:flex; gap:6px; flex-wrap:wrap}
+.seg button{flex:1 1 auto; min-width:64px; background:var(--tint); border:1px solid transparent; color:var(--text); border-radius:8px; padding:7px 8px; font:inherit; font-size:13px; cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal); color:#fff; font-weight:600}
+.price{display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between; align-items:flex-end}
+.price .big{font-size:42px; font-weight:700; line-height:1.05; font-variant-numeric:tabular-nums; color:var(--accent)}
+.price .cap{font-size:13px; color:var(--muted); margin-top:2px}
+.price .side{text-align:right; font-size:13px; color:var(--muted)}
+.price .side b{display:block; font-size:19px; color:var(--text); font-variant-numeric:tabular-nums}
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:11px}
+.kpi{background:var(--tint); border-radius:10px; padding:12px 14px}
+.kpi .n{font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.15}
+.kpi .k{font-size:12.5px; color:var(--muted); margin-top:3px}
+td.pos{color:var(--teal); font-weight:600}
+td.neg{color:var(--red); font-weight:600}
+.note{font-size:12.5px; color:var(--muted); margin:10px 0 0}
+.warn{margin-top:12px; border-radius:10px; padding:10px 13px; font-size:13px; background:rgba(168,68,59,.1); color:var(--red); border:1px solid rgba(168,68,59,.3)}
+.ok{margin-top:12px; border-radius:10px; padding:10px 13px; font-size:13px; background:var(--tint); color:var(--muted)}
+svg{display:block; width:100%; height:auto}
+.legend{display:flex; gap:16px; font-size:12.5px; color:var(--muted); margin-top:6px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Q!Manto Preismodell — Rechner</h1>
+      <p class="sub">Kauf mit Wartung: Einmalpreis je Baustein plus Monatsgebühr, multipliziert mit dem Faktor des Nutzerpakets. Gelbe Felder und Regler sind die Stellschrauben.</p>
+    </div>
+    <button class="reset" id="reset">Zurücksetzen</button>
+  </header>
+
+  <div class="panel">
+    <h2>Ausgangslage</h2>
+    <div class="ctrl" style="max-width:420px">
+      <div class="row"><label for="init">Initialkosten bis Ende 2026</label><span class="val" id="initV"></span></div>
+      <input type="range" id="init" min="0" max="600000" step="10000">
+      <div class="hint" id="initHint"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>A · Preise je Baustein</h2>
+    <div class="scroll"><table id="bt"></table></div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin:16px 0 4px">
+      <div class="ctrl" style="margin:0">
+        <div class="row"><label>Wartung und Pflege</label><span class="val" id="maintModeV"></span></div>
+        <div class="seg" id="maintMode">
+          <button data-v="0" type="button">Monatlich</button>
+          <button data-v="1" type="button">All-in-Paket</button>
+        </div>
+      </div>
+      <div class="ctrl" style="margin:0">
+        <div class="row"><label for="maintDisc">Nachlass gegenüber monatlich</label><span class="val" id="maintDiscV"></span></div>
+        <input type="range" id="maintDisc" min="0" max="50" step="5">
+        <div class="hint" id="maintHint"></div>
+      </div>
+      <div class="ctrl" style="margin:0">
+        <div class="row"><label for="maintYears">Laufzeit des Pakets</label><span class="val" id="maintYearsV"></span></div>
+        <input type="range" id="maintYears" min="1" max="5" step="1">
+      </div>
+    </div>
+    <p class="note">Das Basispaket trägt die monatliche Grundgebühr, enthält das Rollen- und Rechtemodell und den mehrsprachigen Dokumentenbestand, und ist Voraussetzung für jeden Baustein. Die Quellenanbindung wird je Quelle berechnet. Die Entwicklerkosten stehen unten als eigener Block; sie fließen nicht in den Kundenpreis ein.</p>
+  </div>
+
+  <div class="cols">
+    <div>
+      <div class="panel">
+        <h2>B · Nutzerpaket</h2>
+        <div class="ctrl">
+          <div class="row"><label>Gewähltes Paket</label><span class="val" id="pkV"></span></div>
+          <div class="seg" id="pk">
+            <button data-v="1" type="button">Paket 1</button>
+            <button data-v="2" type="button">Paket 2</button>
+            <button data-v="3" type="button">Paket 3</button>
+            <button data-v="4" type="button">Paket 4</button>
+          </div>
+          <div class="hint" id="pkHint"></div>
+        </div>
+        <div class="scroll"><table id="pkt"></table></div>
+        <div class="ctrl" style="margin-top:14px">
+          <div class="row"><label for="users">Tatsächliche Nutzerzahl</label><span class="val" id="usersV"></span></div>
+          <input type="range" id="users" min="1" max="140" step="1">
+          <div class="hint" id="usersHint"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>C · Kosten, Projekt und Entwicklerteam</h2>
+        <div class="ctrl">
+          <div class="row"><label for="gpuCost">KI-Rechner je Monat</label><span class="val" id="gpuCostV"></span></div>
+          <input type="range" id="gpuCost" min="0" max="1500" step="10">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="gpuShare">Kunden je Rechner</label><span class="val" id="gpuShareV"></span></div>
+          <input type="range" id="gpuShare" min="1" max="20" step="1">
+          <div class="hint" id="gpuHint"></div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="dataCost">Daten-Rechner je Monat</label><span class="val" id="dataCostV"></span></div>
+          <input type="range" id="dataCost" min="0" max="600" step="10">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="maintCost">Wartung je Kunde</label><span class="val" id="maintCostV"></span></div>
+          <input type="range" id="maintCost" min="0" max="300" step="10">
+          <div class="hint" id="costSumHint"></div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="proj">Projektkosten je Einrichtung</label><span class="val" id="projV"></span></div>
+          <input type="range" id="proj" min="0" max="30000" step="500">
+          <div class="hint" id="projHint"></div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="projEach">Zuschlag je weiterem Baustein</label><span class="val" id="projEachV"></span></div>
+          <input type="range" id="projEach" min="0" max="10000" step="500">
+          <div class="hint" id="projSum"></div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="rate">Interner Kostensatz je PT</label><span class="val" id="rateV"></span></div>
+          <input type="range" id="rate" min="200" max="900" step="25">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="amortY">Betrachtungszeitraum</label><span class="val" id="amortYV"></span></div>
+          <input type="range" id="amortY" min="1" max="8" step="1">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="devs">Entwickler</label><span class="val" id="devsV"></span></div>
+          <input type="range" id="devs" min="0" max="10" step="1">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="devcost">Kosten je Entwickler und Jahr</label><span class="val" id="devcostV"></span></div>
+          <input type="range" id="devcost" min="50000" max="200000" step="2500">
+          <div class="hint" id="devHint"></div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="startY">Erstes Geschäftsjahr</label><span class="val" id="startYV"></span></div>
+          <input type="range" id="startY" min="2026" max="2032" step="1">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="newc">Neukunden pro Jahr</label><span class="val" id="newcV"></span></div>
+          <input type="range" id="newc" min="0" max="24" step="1">
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>D · Beispielrechnung für diesen Kunden</h2>
+        <div class="price">
+          <div>
+            <div class="big" id="month"></div>
+            <div class="cap" id="monthCap"></div>
+          </div>
+          <div class="side">
+            Einmalerlös <b id="once"></b>
+            Deckungsbeitrag einmalig <b id="dbOnce"></b>
+          </div>
+        </div>
+        <table id="calc" style="margin-top:14px"></table>
+      </div>
+
+      <div class="panel">
+        <h2>E · Amortisation</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="n" id="devYear"></div><div class="k">Entwicklerkosten je Jahr</div></div>
+          <div class="kpi"><div class="n" id="custValue"></div><div class="k">Deckungsbeitrag je Kunde über den Betrachtungszeitraum</div></div>
+          <div class="kpi"><div class="n" id="runCust"></div><div class="k">Bestandskunden, die das Team laufend tragen</div></div>
+          <div class="kpi"><div class="n" id="needCust"></div><div class="k">Kunden, bis Initialkosten und Team bezahlt sind</div></div>
+        </div>
+        <div id="amortMsg"></div>
+      </div>
+
+      <div class="panel">
+        <h2>F · Hochlauf über fünf Geschäftsjahre</h2>
+        <p class="note" style="margin:0 0 12px">Gerechnet wird nicht mit dem Kunden aus der Beispielrechnung, sondern mit einem Durchschnittskunden.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin-bottom:16px">
+          <div class="ctrl" style="margin:0">
+            <div class="row"><label for="avgFaktor">Durchschnittlicher Paketfaktor</label><span class="val" id="avgFaktorV"></span></div>
+            <input type="range" id="avgFaktor" min="1" max="3.4" step="0.05">
+            <div class="hint" id="avgFaktorHint"></div>
+          </div>
+          <div class="ctrl" style="margin:0">
+            <div class="row"><label for="avgMods">Bausteine je Abschluss</label><span class="val" id="avgModsV"></span></div>
+            <input type="range" id="avgMods" min="0" max="6" step="0.5">
+            <div class="hint" id="avgModsHint"></div>
+          </div>
+        </div>
+        <div id="chart"></div>
+        <div class="legend"><span><i style="background:var(--teal)"></i>Umsatz</span><span><i style="background:var(--muted)"></i>Kosten inklusive Team und Initialkosten</span></div>
+        <div class="scroll"><table id="years" style="margin-top:10px"></table></div>
+        <p class="note" id="avgLine" style="color:var(--text)"></p>
+        <p class="note">Kosten je Jahr: Projektkosten der Neukunden, Betriebskosten des Bestands, die Entwicklerkosten und der Jahresanteil der Initialkosten.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var BAUSTEINE = [
+    { nr:"–", name:"Basispaket — inklusive Rollen- und Rechtemodell", once:25000, month:250, on:true,  base:true, n:1 },
+    { nr:"1", name:"Quellenanbindung — je Quelle",                    once:5000,  month:50,  on:false, qty:true, n:1 },
+    { nr:"2", name:"Pläne, Zeichnungen und CAD",                      once:10000, month:110, on:false, n:1 },
+    { nr:"3", name:"Dokumenterstellung — Agent und Skills",           once:10000, month:120, on:false, n:1 },
+    { nr:"4", name:"Arbeitsumgebung mit Werkzeugen",                  once:22000, month:180, on:false, n:1 }
+  ];
+  var PAKETE = [
+    { nr:1, bis:10,  faktor:1.00, anfragen:1500 },
+    { nr:2, bis:25,  faktor:1.50, anfragen:3750 },
+    { nr:3, bis:50,  faktor:2.20, anfragen:7500 },
+    { nr:4, bis:100, faktor:3.40, anfragen:15000 }
+  ];
+  var SCALARS = { init:240000, pk:1, users:8, gpuCost:300, gpuShare:5, dataCost:100, maintCost:100, proj:0, projEach:0, rate:500, amortY:4, startY:2027, avgFaktor:1.25, avgMods:1, maintMode:0, maintDisc:25, maintYears:3, devs:2, devcost:80000, newc:6 };
+
+  var B = JSON.parse(JSON.stringify(BAUSTEINE));
+  var P = JSON.parse(JSON.stringify(PAKETE));
+  var S = Object.assign({}, SCALARS);
+  var KEY = "qmanto-preismodell-v25";
+
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw){
+      var p = JSON.parse(raw);
+      var namesOk = p && p.B && p.B.length === B.length && p.B.every(function(b,i){ return b.name === B[i].name; });
+      if (namesOk) B = p.B;
+      if (p && p.P && p.P.length === P.length) P = p.P;
+      if (p && p.S) Object.keys(SCALARS).forEach(function(k){ if (typeof p.S[k] === "number") S[k] = p.S[k]; });
+    }
+  } catch(e){}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify({B:B,P:P,S:S})); } catch(e){} }
+
+  var fmt = new Intl.NumberFormat("de-DE",{maximumFractionDigits:0});
+  function eur(n){ return fmt.format(Math.round(n)) + " €"; }
+  function num(n,d){ return new Intl.NumberFormat("de-DE",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}).format(n); }
+  function el(id){ return document.getElementById(id); }
+
+  function model(){
+    var sel = B.filter(function(b){ return b.on; });
+    var modules = sel.reduce(function(a,b){ return a + (b.base ? 0 : (b.n || 1)); }, 0);
+    var pk = P[S.pk-1];
+    var onceRev = sel.reduce(function(a,b){ return a + b.once * (b.n || 1); }, 0);
+    var monthBase = sel.reduce(function(a,b){ return a + b.month * (b.n || 1); }, 0);
+    var maintKeep = 1 - S.maintDisc / 100;
+    var maintMonthly = monthBase * pk.faktor * maintKeep;
+    var maintPkg = maintMonthly * S.maintYears * 12;
+    var monthRev = S.maintMode ? maintMonthly : monthBase * pk.faktor;
+
+    var shared = S.gpuShare > 0 ? (S.gpuCost + S.dataCost) / S.gpuShare : 0;
+    var costBase = shared + S.maintCost;
+    var costMonth = costBase * pk.faktor;
+
+    var dbMonth = monthRev - costMonth;
+    var projTotal = S.proj + S.projEach * modules;
+    var dbOnce = onceRev - projTotal;
+    var mods = B.filter(function(b){ return !b.base; });
+    var avgModOnce = mods.length ? mods.reduce(function(a,b){ return a + b.once; }, 0) / mods.length : 0;
+    var avgModMonth = mods.length ? mods.reduce(function(a,b){ return a + b.month; }, 0) / mods.length : 0;
+    var baseB = B[0];
+    var avgOnce = baseB.once + S.avgMods * avgModOnce;
+    var avgMonthBase = baseB.month + S.avgMods * avgModMonth;
+    var avgMonthRev = avgMonthBase * S.avgFaktor * (S.maintMode ? maintKeep : 1);
+    var avgCost = costBase * S.avgFaktor;
+    var avgDbMonth = avgMonthRev - avgCost;
+    var avgProj = S.proj + S.projEach * S.avgMods;
+    var avgDbOnce = avgOnce - avgProj;
+
+    var devYear = S.devs * S.devcost;
+    var initYear = S.init / Math.max(1, S.amortY);
+    var devAll = S.init + devYear * S.amortY;
+    var custValue = dbOnce + dbMonth * 12 * S.amortY;
+    var needCust = custValue > 0 ? Math.ceil(devAll / custValue) : Infinity;
+    var runCust = dbMonth > 0 ? Math.ceil(devYear / (dbMonth * 12)) : Infinity;
+    var runWith = dbMonth > 0 ? Math.max(0, Math.ceil((devYear - S.newc * dbOnce) / (dbMonth * 12))) : Infinity;
+    var years = [];
+    for (var n=1; n<=5; n++){
+      var avg = S.newc * (n-1) + S.newc/2;
+      var end = S.newc * n;
+      var rev = S.newc * avgOnce + avgMonthRev * 12 * avg;
+      var cost = S.newc * avgProj + avgCost * 12 * avg + devYear + (n <= S.amortY ? initYear : 0);
+      years.push({ year:n, label:String(S.startY + n - 1), customers:end, rev:rev, cost:cost, res:rev-cost, margin: rev>0 ? (rev-cost)/rev : 0 });
+    }
+    return { sel:sel, modules:modules, pk:pk, onceRev:onceRev, monthBase:monthBase, monthRev:monthRev,
+             costMonth:costMonth, costBase:costBase, shared:shared, dbMonth:dbMonth, dbOnce:dbOnce, projTotal:projTotal, devYear:devYear, devAll:devAll, initYear:initYear,
+             custValue:custValue, needCust:needCust, runCust:runCust, runWith:runWith, maintMonthly:maintMonthly, maintPkg:maintPkg, years:years, avgOnce:avgOnce, avgMonthRev:avgMonthRev, avgCost:avgCost, avgDbMonth:avgDbMonth, avgDbOnce:avgDbOnce, avgModOnce:avgModOnce, avgModMonth:avgModMonth };
+  }
+
+  function bar(m){
+    var W=640,H=220,padL=56,padB=26,padT=10;
+    var max=0; m.years.forEach(function(y){ max=Math.max(max,y.rev,y.cost); }); max=max||1;
+    var step=Math.pow(10,Math.floor(Math.log(max)/Math.LN10));
+    var top=Math.ceil(max/(step/2))*(step/2);
+    var plotH=H-padB-padT, plotW=W-padL-8, gw=plotW/m.years.length, bw=Math.min(26,gw/3.2);
+    var o=['<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Umsatz und Kosten je Jahr">'];
+    for (var g=0; g<=4; g++){
+      var v=top*g/4, y=padT+plotH-plotH*(v/top);
+      o.push('<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-8)+'" y2="'+y.toFixed(1)+'" stroke="var(--line)" stroke-width="1"/>');
+      o.push('<text x="'+(padL-8)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+num(v/1000)+'k</text>');
+    }
+    m.years.forEach(function(yr,i){
+      var cx=padL+gw*i+gw/2;
+      var hr=plotH*Math.max(0,yr.rev)/top, hc=plotH*Math.max(0,yr.cost)/top;
+      o.push('<rect x="'+(cx-bw-2).toFixed(1)+'" y="'+(padT+plotH-hr).toFixed(1)+'" width="'+bw+'" height="'+hr.toFixed(1)+'" rx="2" fill="var(--teal)"/>');
+      o.push('<rect x="'+(cx+2).toFixed(1)+'" y="'+(padT+plotH-hc).toFixed(1)+'" width="'+bw+'" height="'+hc.toFixed(1)+'" rx="2" fill="var(--muted)" opacity="0.55"/>');
+      o.push('<text x="'+cx.toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--muted)">'+yr.label+'</text>');
+    });
+    o.push('</svg>');
+    return o.join("");
+  }
+
+  function renderBausteine(){
+    var h=['<tr><th style="width:34px">Im Angebot</th><th>Baustein</th><th>Anzahl</th><th>Einmalpreis</th><th>Monatlich</th></tr>'];
+    B.forEach(function(b,i){
+      h.push('<tr class="'+(b.on?'':'off')+'">'
+        +'<td class="keep"><input type="checkbox" data-i="'+i+'" class="onBox"'+(b.on?' checked':'')+(b.base?' title="Basispaket ist Voraussetzung"':'')+'></td>'
+        +'<td>'+(b.nr==="–"?"":b.nr+" · ")+b.name+'</td>'
+        +'<td>'+(b.qty ? '<input class="cell" style="width:52px" type="number" min="1" step="1" data-i="'+i+'" data-f="n" value="'+(b.n||1)+'">' : '1')+'</td>'
+        +'<td><input class="cell" type="number" step="500" data-i="'+i+'" data-f="once" value="'+b.once+'"></td>'
+        +'<td><input class="cell" type="number" step="10" data-i="'+i+'" data-f="month" value="'+b.month+'"></td></tr>');
+    });
+    var sumOnce=B.reduce(function(a,b){return a+b.once;},0),
+        sumM=B.reduce(function(a,b){return a+b.month;},0);
+    h.push('<tr class="sum"><td></td><td>Im Angebot gewählt</td><td id="selQty"></td><td id="selOnce"></td><td id="selMonth"></td></tr>');
+    h.push('<tr><td></td><td style="color:var(--muted)">Maximum — jeder Baustein einmal</td><td></td><td id="sumOnce" style="color:var(--muted)">'+eur(sumOnce)+'</td><td id="sumMonth" style="color:var(--muted)">'+eur(sumM)+'</td></tr>');
+    el("bt").innerHTML = h.join("");
+  }
+
+  function renderPakete(){
+    var h=['<tr><th>Paket</th><th>bis Nutzer</th><th>Faktor</th><th>Anfragen je Monat</th></tr>'];
+    P.forEach(function(p,i){
+      h.push('<tr'+(S.pk===p.nr?' style="font-weight:600"':'')+'><td>Paket '+p.nr+'</td>'
+        +'<td><input class="cell" style="width:62px" type="number" step="5" data-pi="'+i+'" data-pf="bis" value="'+p.bis+'"></td>'
+        +'<td><input class="cell" style="width:62px" type="number" step="0.1" data-pi="'+i+'" data-pf="faktor" value="'+p.faktor+'"></td>'
+        +'<td>'+fmt.format(p.anfragen)+'</td></tr>');
+    });
+    el("pkt").innerHTML = h.join("");
+  }
+
+  function render(){
+    var m = model();
+
+    Array.prototype.forEach.call(document.querySelectorAll("#pk button"), function(b){
+      b.setAttribute("aria-pressed", String(parseInt(b.dataset.v,10) === S.pk));
+    });
+    el("pkV").textContent = "Faktor " + num(m.pk.faktor,2);
+    el("pkHint").textContent = "bis " + m.pk.bis + " Nutzer · " + fmt.format(m.pk.anfragen) + " Anfragen im Monat";
+    el("usersV").textContent = num(S.users) + " Nutzer";
+    el("usersHint").textContent = S.users > m.pk.bis
+      ? "Über der Paketgrenze von " + m.pk.bis + " — wird besprochen, nicht automatisch hochgestuft."
+      : "Innerhalb der Paketgrenze von " + m.pk.bis + ".";
+    el("maintModeV").textContent = S.maintMode ? "All-in-Paket" : "Monatlich";
+    Array.prototype.forEach.call(document.querySelectorAll("#maintMode button"), function(b){
+      b.setAttribute("aria-pressed", String(parseInt(b.dataset.v,10) === S.maintMode));
+    });
+    el("maintDiscV").textContent = num(S.maintDisc) + " %";
+    el("maintYearsV").textContent = S.maintYears + (S.maintYears===1?" Jahr":" Jahre");
+    el("maintHint").textContent = "Paketpreis für diesen Zuschnitt: " + eur(m.maintPkg) + ", also " + eur(m.maintPkg / Math.max(1,S.maintYears)) + " je Jahr oder " + eur(m.maintMonthly) + " im Monat" + (S.maintMode ? "." : " — aktuell nicht aktiv.");
+    el("gpuCostV").textContent = eur(S.gpuCost) + " / Monat";
+    el("gpuShareV").textContent = S.gpuShare === 1 ? "1 Kunde" : num(S.gpuShare) + " Kunden";
+    el("gpuHint").textContent = "Beide Rechner werden geteilt: " + eur(S.gpuCost + S.dataCost) + " durch " + num(S.gpuShare) + " ergibt " + eur(m.shared) + " je Kunde und Monat.";
+    el("dataCostV").textContent = eur(S.dataCost) + " / Monat";
+    el("maintCostV").textContent = eur(S.maintCost) + " / Monat";
+    el("costSumHint").textContent = "Kosten je Instanz zusammen " + eur(m.costBase) + " im Monat, mit dem Paketfaktor " + eur(m.costBase) + " × " + num(m.pk.faktor,2) + " = " + eur(m.costMonth) + ".";
+    el("projV").textContent = eur(S.proj);
+    el("projHint").textContent = S.proj === 0
+      ? "Null: die Einrichtung wird von der Entwicklerkapazität getragen und nicht gesondert verrechnet."
+      : "Grundaufwand für das Basispaket, entspricht " + num(S.proj / Math.max(1,S.rate), 1) + " Personentagen";
+    el("projEachV").textContent = eur(S.projEach);
+    el("projSum").textContent = m.projTotal === 0
+      ? "Der gesamte Einmalerlös bleibt als Deckungsbeitrag stehen."
+      : "Für diesen Zuschnitt zusammen " + eur(m.projTotal) + " bei " + num(m.modules) + (m.modules === 1 ? " Baustein" : " Bausteinen") + " neben dem Basispaket.";
+    el("rateV").textContent = eur(S.rate);
+    el("amortYV").textContent = S.amortY + (S.amortY===1?" Jahr":" Jahre");
+    el("devsV").textContent = S.devs === 1 ? "1 Person" : num(S.devs) + " Personen";
+    el("devcostV").textContent = eur(S.devcost);
+    el("initV").textContent = eur(S.init);
+    el("initHint").textContent = "Bereits investiert, über den Betrachtungszeitraum umgelegt: " + eur(m.initYear) + " je Jahr. Gesamtaufwand mit Team: " + eur(m.devAll) + ".";
+    el("devHint").textContent = "Mischsatz über das Team. Zusammen " + eur(S.devs * S.devcost) + " im Jahr, " + eur(S.devs * S.devcost * S.amortY) + " über den Betrachtungszeitraum.";
+    el("startYV").textContent = String(S.startY);
+    el("newcV").textContent = S.newc + (S.newc===1?" Abschluss":" Abschlüsse");
+
+    var so = el("sumOnce"), sm = el("sumMonth");
+    if (so) so.textContent = eur(B.reduce(function(a,b){ return a + b.once; }, 0));
+    if (sm) sm.textContent = eur(B.reduce(function(a,b){ return a + b.month; }, 0));
+    var sq = el("selQty"), sOnce = el("selOnce"), sMonth = el("selMonth");
+    if (sq) sq.textContent = m.sel.reduce(function(a,b){ return a + (b.n || 1); }, 0);
+    if (sOnce) sOnce.textContent = eur(m.onceRev);
+    if (sMonth) sMonth.textContent = eur(m.monthBase);
+
+    el("month").textContent = eur(m.monthRev);
+    el("monthCap").textContent = m.modules + (m.modules===1?" Modul":" Module") + " · Paket " + S.pk + " · Faktor " + num(m.pk.faktor,2);
+    el("once").textContent = eur(m.onceRev);
+    el("dbOnce").textContent = eur(m.dbOnce);
+
+    var rows = S.maintMode ? [
+      ["Monatsgebühr nach Bausteinen", eur(m.monthBase) + " × " + num(m.pk.faktor,2), eur(m.monthBase * m.pk.faktor)],
+      ["Nachlass im All-in-Paket", "− " + num(S.maintDisc) + " %", eur(m.monthRev)],
+      ["Wartungspaket für " + S.maintYears + (S.maintYears===1?" Jahr":" Jahre"), eur(m.monthRev) + " × " + (S.maintYears*12), eur(m.maintPkg)],
+    ] : [
+      ["Grundgebühr und Modulaufschläge", eur(m.monthBase), ""],
+      ["× Faktor des Nutzerpakets", "× " + num(m.pk.faktor,2), eur(m.monthRev)],
+      ["Monatliche Kosten je Kunde", "− " + eur(m.costBase) + " × " + num(m.pk.faktor,2), "− " + eur(m.costMonth)],
+      ["Deckungsbeitrag monatlich", "", eur(m.dbMonth)],
+      ["Einmalerlös", eur(m.onceRev), ""],
+      ["Projektkosten", "− " + eur(m.projTotal), ""],
+      ["Deckungsbeitrag einmalig", "", eur(m.dbOnce)]
+    ];
+    el("calc").innerHTML = '<tr><th>Position</th><th>Rechnung</th><th>Ergebnis</th></tr>' + rows.map(function(r,i){
+      var strong = (i===3 || i===6);
+      return '<tr'+(strong?' style="font-weight:700"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="'+(strong ? (parseFloat(r[2].replace(/[^0-9,-]/g,"").replace(",","."))>=0?"pos":"neg") : "")+'">'+r[2]+'</td></tr>';
+    }).join("");
+
+    el("devYear").textContent = eur(m.devYear);
+    el("custValue").textContent = eur(m.custValue);
+    el("runCust").textContent = isFinite(m.runCust) ? num(m.runCust) : "—";
+    el("needCust").textContent = isFinite(m.needCust) ? num(m.needCust) : "nie";
+    var box = el("amortMsg");
+    if (m.custValue <= 0){
+      box.className = "warn";
+      box.textContent = "Dieser Zuschnitt trägt sich nicht: Einmalerlös und laufender Beitrag decken zusammen nichts ab. Monatsgebühr " + eur(m.monthRev) + " steht Kosten von " + eur(m.costMonth) + " gegenüber.";
+    } else if (m.dbMonth <= 0){
+      box.className = "warn";
+      box.textContent = "Der laufende Betrieb trägt sich bei diesem Zuschnitt nicht: Monatsgebühr " + eur(m.monthRev) + " gegen Kosten von " + eur(m.costMonth) + " ergibt " + eur(m.dbMonth) + " im Monat. Initialkosten und Team werden damit allein über den Einmalerlös bezahlt — dafür nötig sind " + num(m.needCust) + " Kunden über " + S.amortY + " Jahre. Ein Baustein mehr oder ein größeres Paket dreht das sofort.";
+    } else if (m.runWith > m.needCust){
+      box.className = "warn";
+      box.textContent = num(m.needCust) + " Kunden dieses Zuschnitts bezahlen Initialkosten und Team über " + S.amortY + " Jahre. Laufend tragen würde das Team erst ein Bestand von " + num(m.runCust) + " Kunden — es hängt also am Neugeschäft.";
+    } else {
+      box.className = "ok";
+      box.textContent = num(m.needCust) + " Kunden dieses Zuschnitts bezahlen Initialkosten und Team über " + S.amortY + " Jahre. Laufend tragen das Team " + num(m.runCust) + " Bestandskunden, mit " + S.newc + " Abschlüssen im Jahr genügen " + num(m.runWith) + ".";
+    }
+    el("avgFaktorV").textContent = num(S.avgFaktor, 2);
+    el("avgFaktorHint").textContent = "Mittelwert über die verkauften Pakete. 1,25 entspricht je zur Hälfte Paket 1 und Paket 2.";
+    el("avgModsV").textContent = num(S.avgMods, 1) + (S.avgMods === 1 ? " Baustein" : " Bausteine");
+    el("avgModsHint").textContent = "Im Schnitt neben dem Basispaket, zu " + eur(m.avgModOnce) + " einmalig und " + eur(m.avgModMonth) + " im Monat.";
+    el("avgLine").textContent = "Durchschnittskunde: " + eur(m.avgOnce) + " einmalig, " + eur(m.avgMonthRev) + " im Monat gegen " + eur(m.avgCost) + " Kosten — Deckungsbeitrag " + eur(m.avgDbOnce) + " einmalig und " + eur(m.avgDbMonth) + " im Monat.";
+    el("chart").innerHTML = bar(m);
+    var t = ['<tr><th>Jahr</th><th>Kunden</th><th>Umsatz</th><th>Kosten</th><th>Ergebnis</th><th>Rendite</th></tr>'];
+    m.years.forEach(function(y){
+      t.push('<tr><td>'+y.label+'</td><td>'+num(y.customers)+'</td><td>'+eur(y.rev)+'</td><td>'+eur(y.cost)+'</td>'
+        +'<td class="'+(y.res>=0?"pos":"neg")+'">'+(y.res>=0?"+ ":"− ")+eur(Math.abs(y.res))+'</td>'
+        +'<td class="'+(y.margin>=0.2?"pos":"neg")+'">'+num(y.margin*100)+' %</td></tr>');
+    });
+    el("years").innerHTML = t.join("");
+    save();
+  }
+
+  el("bt").addEventListener("input", function(ev){
+    var t = ev.target;
+    if (t.classList.contains("onBox")){
+      var i = parseInt(t.dataset.i,10);
+      B[i].on = t.checked;
+      if (B[i].base === true && !t.checked){
+        B.forEach(function(b){ b.on = false; });
+      } else if (!B[0].on && t.checked){
+        B[0].on = true;
+      }
+      renderBausteine(); render(); return;
+    }
+    if (t.classList.contains("cell")){
+      var j = parseInt(t.dataset.i,10), f = t.dataset.f, v = parseFloat(t.value);
+      if (!isNaN(v) && v >= 0){ B[j][f] = (f === "n" ? Math.max(1, Math.round(v)) : v); render(); }
+    }
+  });
+
+  el("pkt").addEventListener("input", function(ev){
+    var t = ev.target;
+    if (!t.classList.contains("cell")) return;
+    var i = parseInt(t.dataset.pi,10), f = t.dataset.pf, v = parseFloat(t.value);
+    if (!isNaN(v) && v > 0){ P[i][f] = v; render(); }
+  });
+
+  el("maintMode").addEventListener("click", function(ev){
+    var b = ev.target.closest("button");
+    if (!b) return;
+    S.maintMode = parseInt(b.dataset.v,10);
+    render();
+  });
+
+  el("pk").addEventListener("click", function(ev){
+    var b = ev.target.closest("button");
+    if (!b) return;
+    S.pk = parseInt(b.dataset.v,10);
+    renderPakete(); render();
+  });
+
+  Object.keys(SCALARS).forEach(function(k){
+    var input = el(k);
+    if (!input || input.type !== "range") return;
+    input.value = S[k];
+    input.addEventListener("input", function(){
+      S[k] = parseFloat(input.value);
+      render();
+    });
+  });
+
+  el("reset").addEventListener("click", function(){
+    B = JSON.parse(JSON.stringify(BAUSTEINE));
+    P = JSON.parse(JSON.stringify(PAKETE));
+    S = Object.assign({}, SCALARS);
+    Object.keys(SCALARS).forEach(function(k){
+      var input = el(k);
+      if (input && input.type === "range") input.value = S[k];
+    });
+    renderBausteine(); renderPakete(); render();
+  });
+
+  renderBausteine();
+  renderPakete();
+  render();
+})();
+</script>
+</body>
+</html>
