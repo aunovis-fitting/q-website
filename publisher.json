@@ -14,6 +14,10 @@
     {
       "title": "Über uns",
       "page": "about",
+      "picture": {
+        "file": "ai-about.svg",
+        "author": "Claude (AI)"
+      },
       "children": [
         {
           "title": "New page 3",
@@ -26,8 +30,8 @@
       "page": "knowledge",
       "children": [
         {
-          "title": "Was ist AUNOVIS?",
-          "page": "knowledge/was-ist-aunovis"
+          "title": "Was ist AUNOVIS 2?",
+          "page": "knowledge/was-ist-aunovis-2"
         }
       ]
     },
