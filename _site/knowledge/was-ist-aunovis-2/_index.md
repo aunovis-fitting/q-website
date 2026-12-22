@@ -1,6 +1,6 @@
 ---
 title: "Was ist AUNOVIS 2?"
-image: "../../../_pictures/knowledge-was-ist-aunovis-2-m_HRfLhgABo.jpg"
+image: "../../../_pictures/knowledge-was-ist-aunovis-2-gMsnXqILjp4.jpg"
 ---
 Die **AUNOVIS GmbH** ist ein Softwareunternehmen aus Karlsruhe. Seit der Gründung 1999 entwickelt AUNOVIS kundenspezifische Software für die industrielle Automatisierung, die Smart Factory und Industrie 4.0.
 
