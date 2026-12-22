@@ -61,12 +61,15 @@
     <span class="site-name">Aunovis</span>
   </div>
 </div>
-<section class="banner">
+<section class="banner with-picture">
   <div class="banner-inner">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Intranet2</a> / <a href="../../aunovis/index.html">Aunovis</a> / <span>innovation</span></nav>
+    <div class="banner-text">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Intranet2</a> / <a href="../../aunovis/index.html">Aunovis</a> / <span>innovation</span></nav>
 
-    <h1>innovation</h1>
-    
+      <h1>innovation</h1>
+      
+    </div>
+    <figure class="banner-picture collage"><img src="../../aunovis/innovation/qk-collage-1.jpg" alt=""><img src="../../aunovis/innovation/qk-collage-2.jpg" alt=""><img src="../../aunovis/innovation/qk-collage-3.jpg" alt=""><img src="../../aunovis/innovation/qk-collage-4.jpg" alt=""><img src="../../aunovis/innovation/qk-collage-5.jpg" alt=""><img src="../../aunovis/innovation/qk-collage-6.jpg" alt=""></figure>
   </div>
   
 </section>
@@ -137,29 +140,32 @@
 .qk-tiles>li{margin:0;padding:0}
 .qk-tile{display:flex;flex-direction:column;height:100%;box-sizing:border-box;border:1px solid rgba(127,127,127,.3);border-radius:.6rem;overflow:hidden;text-decoration:none;color:inherit;background:rgba(127,127,127,.04);transition:box-shadow .15s,transform .15s}
 .qk-tile:hover,.qk-tile:focus-visible{box-shadow:0 .3rem 1rem rgba(0,0,0,.12);transform:translateY(-1px)}
-.qk-tile-picture{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:rgba(127,127,127,.12)}
+.qk-tile-frame{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:rgba(127,127,127,.12)}
+.qk-tiles .qk-tile-frame>img{display:block;width:100%;height:100%;max-width:none;min-height:0;margin:0;object-fit:cover}
+.qk-tiles .qk-collage{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2px}
+.qk-collage-empty{background:rgba(127,127,127,.18)}
 .qk-tile-body{display:flex;flex-direction:column;gap:.35rem;padding:.8rem .9rem 1rem}
 .qk-tile-title{font-weight:600;line-height:1.3}
 .qk-tile-kind{font-size:.8em;opacity:.65;text-transform:uppercase;letter-spacing:.04em}
 .qk-tile-text{font-size:.92em;opacity:.85;line-height:1.45}
 </style>
 <ul class="qk-tiles">
-  <li><a class="qk-tile" href="../../aunovis/innovation/ar-insight-zim-gefoerdertes-forschungsprojekt.html"><img class="qk-tile-picture" src="../../aunovis/images/Aunovis_AR-Insight_ZIM_neu-quoanzyvecwsvwfh1fqbeuxw6p8evadx7on72m2dq8.jpg" alt="" loading="lazy"><span class="qk-tile-body"><span class="qk-tile-title">AR Insight. ZIM-Gefördertes Forschungsprojekt.</span><span class="qk-tile-text">Entdecke AR-Insight, das ZIM-geförderte Forschungsprojekt von AUNOVIS. Augmented Reality und KI revolutionieren die industrielle Produktion. …</span></span>
+  <li><a class="qk-tile" href="../../aunovis/innovation/ar-insight-zim-gefoerdertes-forschungsprojekt.html"><span class="qk-tile-frame" style="--picture: url('/aunovis/images/Aunovis_AR-Insight_ZIM_neu-quoanzyvecwsvwfh1fqbeuxw6p8evadx7on72m2dq8.jpg')"><img class="qk-tile-picture" src="../../aunovis/images/Aunovis_AR-Insight_ZIM_neu-quoanzyvecwsvwfh1fqbeuxw6p8evadx7on72m2dq8.jpg" alt="" loading="lazy"></span><span class="qk-tile-body"><span class="qk-tile-title">AR Insight. ZIM-Gefördertes Forschungsprojekt.</span><span class="qk-tile-text">Entdecke AR-Insight, das ZIM-geförderte Forschungsprojekt von AUNOVIS. Augmented Reality und KI revolutionieren die industrielle Produktion. …</span></span>
   </a></li>
-  <li><a class="qk-tile" href="../../aunovis/innovation/augmented-reality-assistance.html"><img class="qk-tile-picture" src="../../aunovis/images/aunovis-augmented-reality-smarte-assistenz-r5geyaq8974z0bixwg4m7hbxq4xdctn9xwumpdjklc.jpg" alt="" loading="lazy"><span class="qk-tile-body"><span class="qk-tile-title">Augmented Reality Assistance</span><span class="qk-tile-text">Augmented Reality (AR) hat sich in den letzten Jahren zu einem leistungsstarken Werkzeug für die Industrie entwickelt.
+  <li><a class="qk-tile" href="../../aunovis/innovation/augmented-reality-assistance.html"><span class="qk-tile-frame" style="--picture: url('/aunovis/images/aunovis-augmented-reality-smarte-assistenz-r5geyaq8974z0bixwg4m7hbxq4xdctn9xwumpdjklc.jpg')"><img class="qk-tile-picture" src="../../aunovis/images/aunovis-augmented-reality-smarte-assistenz-r5geyaq8974z0bixwg4m7hbxq4xdctn9xwumpdjklc.jpg" alt="" loading="lazy"></span><span class="qk-tile-body"><span class="qk-tile-title">Augmented Reality Assistance</span><span class="qk-tile-text">Augmented Reality (AR) hat sich in den letzten Jahren zu einem leistungsstarken Werkzeug für die Industrie entwickelt.
 Quelle: …</span></span>
   </a></li>
-  <li><a class="qk-tile" href="../../aunovis/innovation/maschinelles-lernen-von-verhaltensmodellen.html"><img class="qk-tile-picture" src="../../aunovis/images/aunovis-forschungsprojekt-machine-learning-trainingszelle-quoandequc1x59c8p5z9r0mtxgblqjwd4kzjjyztvk.jpg" alt="" loading="lazy"><span class="qk-tile-body"><span class="qk-tile-title">Evaluationsbericht Maschinelles Lernen</span><span class="qk-tile-text">Lässt sich die manuelle und zeitintensive Erstellung von Verhaltensmodellen für digitale Zwillinge durch Machine Learning ersetzen?
+  <li><a class="qk-tile" href="../../aunovis/innovation/maschinelles-lernen-von-verhaltensmodellen.html"><span class="qk-tile-frame" style="--picture: url('/aunovis/images/aunovis-forschungsprojekt-machine-learning-trainingszelle-quoandequc1x59c8p5z9r0mtxgblqjwd4kzjjyztvk.jpg')"><img class="qk-tile-picture" src="../../aunovis/images/aunovis-forschungsprojekt-machine-learning-trainingszelle-quoandequc1x59c8p5z9r0mtxgblqjwd4kzjjyztvk.jpg" alt="" loading="lazy"></span><span class="qk-tile-body"><span class="qk-tile-title">Evaluationsbericht Maschinelles Lernen</span><span class="qk-tile-text">Lässt sich die manuelle und zeitintensive Erstellung von Verhaltensmodellen für digitale Zwillinge durch Machine Learning ersetzen?
 Quelle: …</span></span>
   </a></li>
-  <li><a class="qk-tile" href="../../aunovis/innovation/forschungsfoerderung-fuer-ar-ki-assistenzsysteme.html"><img class="qk-tile-picture" src="../../aunovis/images/aunovis-forschungsfoerderung-bsfz-ki-meets-ar-rc6h33agp6tr3k00vssmh5rjga7q7tt6w9yvnudzpc.jpg" alt="" loading="lazy"><span class="qk-tile-body"><span class="qk-tile-title">Forschungsförderung für AR-KI-Assistenzsysteme</span><span class="qk-tile-text">Im Forschungsprojekt wird erstmals ein integriertes Echtzeitsystem für adaptive, visuelle Industrieassistenz realisiert, das KI-basierte …</span></span>
+  <li><a class="qk-tile" href="../../aunovis/innovation/forschungsfoerderung-fuer-ar-ki-assistenzsysteme.html"><span class="qk-tile-frame" style="--picture: url('/aunovis/images/aunovis-forschungsfoerderung-bsfz-ki-meets-ar-rc6h33agp6tr3k00vssmh5rjga7q7tt6w9yvnudzpc.jpg')"><img class="qk-tile-picture" src="../../aunovis/images/aunovis-forschungsfoerderung-bsfz-ki-meets-ar-rc6h33agp6tr3k00vssmh5rjga7q7tt6w9yvnudzpc.jpg" alt="" loading="lazy"></span><span class="qk-tile-body"><span class="qk-tile-title">Forschungsförderung für AR-KI-Assistenzsysteme</span><span class="qk-tile-text">Im Forschungsprojekt wird erstmals ein integriertes Echtzeitsystem für adaptive, visuelle Industrieassistenz realisiert, das KI-basierte …</span></span>
   </a></li>
-  <li><a class="qk-tile" href="../../aunovis/innovation/ki-bei-aunovis.html"><img class="qk-tile-picture" src="../../aunovis/images/aunovis-ai-focusteam-rc4jud6og2h1vctmnb0736v2scjfcbv4ufl4t2dkow.jpg" alt="" loading="lazy"><span class="qk-tile-body"><span class="qk-tile-title">KI bei AUNOVIS: Praxisnah und Lösungsorientiert</span><span class="qk-tile-text">Künstliche Intelligenz ist ein Werkzeug, das mit Sinn und Verstand eingesetzt werden will.Eine Technologie, die konkrete Fortschritte …</span></span>
+  <li><a class="qk-tile" href="../../aunovis/innovation/ki-bei-aunovis.html"><span class="qk-tile-frame" style="--picture: url('/aunovis/images/aunovis-ai-focusteam-rc4jud6og2h1vctmnb0736v2scjfcbv4ufl4t2dkow.jpg')"><img class="qk-tile-picture" src="../../aunovis/images/aunovis-ai-focusteam-rc4jud6og2h1vctmnb0736v2scjfcbv4ufl4t2dkow.jpg" alt="" loading="lazy"></span><span class="qk-tile-body"><span class="qk-tile-title">KI bei AUNOVIS: Praxisnah und Lösungsorientiert</span><span class="qk-tile-text">Künstliche Intelligenz ist ein Werkzeug, das mit Sinn und Verstand eingesetzt werden will.Eine Technologie, die konkrete Fortschritte …</span></span>
   </a></li>
-  <li><a class="qk-tile" href="../../aunovis/innovation/machine-learning-und-generative-ki.html"><img class="qk-tile-picture" src="../../aunovis/images/aunovis-machine-learning-und-generative-ki-r5gcroi6n1ilyfpzyyqy5tj12yf6k6jhgsjmp83z0g.jpg" alt="" loading="lazy"><span class="qk-tile-body"><span class="qk-tile-title">Machine Learning und generative KI</span><span class="qk-tile-text">Die Integration von Künstlicher Intelligenz in industrielle Prozesse eröffnet neue Potenziale für unsere Branche.
+  <li><a class="qk-tile" href="../../aunovis/innovation/machine-learning-und-generative-ki.html"><span class="qk-tile-frame" style="--picture: url('/aunovis/images/aunovis-machine-learning-und-generative-ki-r5gcroi6n1ilyfpzyyqy5tj12yf6k6jhgsjmp83z0g.jpg')"><img class="qk-tile-picture" src="../../aunovis/images/aunovis-machine-learning-und-generative-ki-r5gcroi6n1ilyfpzyyqy5tj12yf6k6jhgsjmp83z0g.jpg" alt="" loading="lazy"></span><span class="qk-tile-body"><span class="qk-tile-title">Machine Learning und generative KI</span><span class="qk-tile-text">Die Integration von Künstlicher Intelligenz in industrielle Prozesse eröffnet neue Potenziale für unsere Branche.
 Quelle: …</span></span>
   </a></li>
-  <li><a class="qk-tile" href="../../aunovis/innovation/prozessanalyse-mit-graph-embeddings.html"><img class="qk-tile-picture" src="../../aunovis/images/aunovis-prozessanalyse-graph-embeddings-quoalb5huf89o2c3qrvqs1df00hlugpkidg6n41xj4.jpg" alt="" loading="lazy"><span class="qk-tile-body"><span class="qk-tile-title">Prozessanalyse mit graph embeddings</span><span class="qk-tile-text">In der digitalen Fabrik von heute laufen unzählige Prozesse ab. Diese erzeugen eine enorme Datenmenge, die wertvolle Einblicke liefert. …</span></span>
+  <li><a class="qk-tile" href="../../aunovis/innovation/prozessanalyse-mit-graph-embeddings.html"><span class="qk-tile-frame" style="--picture: url('/aunovis/images/aunovis-prozessanalyse-graph-embeddings-quoalb5huf89o2c3qrvqs1df00hlugpkidg6n41xj4.jpg')"><img class="qk-tile-picture" src="../../aunovis/images/aunovis-prozessanalyse-graph-embeddings-quoalb5huf89o2c3qrvqs1df00hlugpkidg6n41xj4.jpg" alt="" loading="lazy"></span><span class="qk-tile-body"><span class="qk-tile-title">Prozessanalyse mit graph embeddings</span><span class="qk-tile-text">In der digitalen Fabrik von heute laufen unzählige Prozesse ab. Diese erzeugen eine enorme Datenmenge, die wertvolle Einblicke liefert. …</span></span>
   </a></li>
 </ul>
 </article>

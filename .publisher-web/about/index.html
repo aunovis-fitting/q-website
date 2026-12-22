@@ -61,12 +61,15 @@
     <span class="site-name">Über uns</span>
   </div>
 </div>
-<section class="banner with-picture" style="--picture: url('/about/qk-picture.svg')">
+<section class="banner with-picture">
   <div class="banner-inner">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Intranet2</a> / <span>Über uns</span></nav>
+    <div class="banner-text">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Intranet2</a> / <span>Über uns</span></nav>
 
-    <h1>Über uns</h1>
-    
+      <h1>Über uns</h1>
+      
+    </div>
+    <figure class="banner-picture" style="--picture: url('/about/qk-picture.svg')"><img src="../about/qk-picture.svg" alt=""></figure>
   </div>
   <span class="credit">Foto: Claude (AI)</span>
 </section>
@@ -88,14 +91,17 @@
 .qk-tiles>li{margin:0;padding:0}
 .qk-tile{display:flex;flex-direction:column;height:100%;box-sizing:border-box;border:1px solid rgba(127,127,127,.3);border-radius:.6rem;overflow:hidden;text-decoration:none;color:inherit;background:rgba(127,127,127,.04);transition:box-shadow .15s,transform .15s}
 .qk-tile:hover,.qk-tile:focus-visible{box-shadow:0 .3rem 1rem rgba(0,0,0,.12);transform:translateY(-1px)}
-.qk-tile-picture{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:rgba(127,127,127,.12)}
+.qk-tile-frame{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:rgba(127,127,127,.12)}
+.qk-tiles .qk-tile-frame>img{display:block;width:100%;height:100%;max-width:none;min-height:0;margin:0;object-fit:cover}
+.qk-tiles .qk-collage{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2px}
+.qk-collage-empty{background:rgba(127,127,127,.18)}
 .qk-tile-body{display:flex;flex-direction:column;gap:.35rem;padding:.8rem .9rem 1rem}
 .qk-tile-title{font-weight:600;line-height:1.3}
 .qk-tile-kind{font-size:.8em;opacity:.65;text-transform:uppercase;letter-spacing:.04em}
 .qk-tile-text{font-size:.92em;opacity:.85;line-height:1.45}
 </style>
 <ul class="qk-tiles">
-  <li><a class="qk-tile" href="../about/newpage-3/index.html"><img class="qk-tile-picture" src="../about/newpage-3/qk-picture.svg" alt="" loading="lazy" title="Foto: Claude (AI)"><span class="qk-tile-body"><span class="qk-tile-title">Newpage 3</span></span>
+  <li><a class="qk-tile" href="../about/newpage-3/index.html"><span class="qk-tile-frame" style="--picture: url('/about/newpage-3/qk-picture.svg')"><img class="qk-tile-picture" src="../about/newpage-3/qk-picture.svg" alt="" loading="lazy" title="Foto: Claude (AI)"></span><span class="qk-tile-body"><span class="qk-tile-title">Newpage 3</span></span>
   </a></li>
 </ul>
 </article>

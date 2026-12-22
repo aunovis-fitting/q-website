@@ -61,12 +61,15 @@
     <span class="site-name">Allgemein</span>
   </div>
 </div>
-<section class="banner">
+<section class="banner with-picture">
   <div class="banner-inner">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Intranet2</a> / <a href="../allgemein/index.html">Allgemein</a> / <span>Q!Manto</span></nav>
+    <div class="banner-text">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Intranet2</a> / <a href="../allgemein/index.html">Allgemein</a> / <span>Q!Manto</span></nav>
 
-    <h1>Q!Manto</h1>
-    
+      <h1>Q!Manto</h1>
+      
+    </div>
+    <figure class="banner-picture" style="--picture: url('/allgemein/images/pitch-kundenlogos.png')"><img src="../allgemein/images/pitch-kundenlogos.png" alt=""></figure>
   </div>
   
 </section>
@@ -180,30 +183,8 @@ Forschungsprojekte, Partner-schaften und Kooperationen zur <strong>Evaluierung</
 </blockquote>
 <h2 id="5-der-bestand-bleibt-wo-er-ist">5. DER BESTAND BLEIBT, WO ER IST.</h2>
 <p><em>DER WEG EINER FRAGE</em> — Beispiel (fiktiv)</p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
-    subgraph PL[&#34;Projektleiter&#34;]
-        F[&#34;1 Frage&lt;br/&gt;„Wie viele Parkplätze sind bewilligt worden?“&#34;]
-        A[&#34;4 Antwort mit Beleg&lt;br/&gt;96 Parkplätze, also 80 % des Bedarfs von 120 sind bewilligt.&lt;br/&gt;Quellen: Baubewilligung 2025-114 · Bedarfsanalyse · Städtische Vorgaben&#34;]
-    end
-    subgraph HZ[&#34;Rechenzentrum Hetzner · EU&#34;]
-        D[&#34;Dokumenteninhalte&lt;br/&gt;Tausende Abschnitte aufbereitet.&#34;]
-        subgraph S[&#34;2 Suche: die passendsten Abschnitte&#34;]
-            S1[&#34;Bedarfsanalyse Parkierung · S. 4&lt;br/&gt;… Bedarf: 120 Parkplätze …&#34;]
-            S2[&#34;Städtische Vorgaben · Art. 7&lt;br/&gt;… max. 80 % des Bedarfs zulässig …&#34;]
-            S3[&#34;Baubewilligung 2025-114 · S. 2&lt;br/&gt;… bewilligt: 96 Parkplätze …&#34;]
-        end
-        N[&#34;Nur diese Abschnitte und die Frage gehen weiter an das Sprachmodell.&#34;]
-    end
-    subgraph MI[&#34;Mistral · EU&#34;]
-        M[&#34;3 Empfängt Frage und Abschnitte, formuliert die Antwort und schickt sie zurück.&#34;]
-        G[&#34;Gespeichert: nichts&lt;br/&gt;Keine Speicherung, kein Training&#34;]
-    end
-    F --&gt; D
-    D --&gt; S
-    S --&gt; M
-    M --&gt; S
-    S --&gt; A
-</code></pre><blockquote>
+<p><img src="../allgemein/qk-diagram-6dc09c093f0019f1.svg" alt="Diagramm (flowchart)" loading="lazy"></p>
+<blockquote>
 <p><strong>Sprechernotiz:</strong> Ein fiktives Beispiel. Jemand frägt den Projektleiter: „Wie viele Parkplätze sind bewilligt worden?“</p>
 <p>Schritt 1 und 2: Q!Manto durchsucht den gesamten Dokumentbestand im Rechenzentrum bei Hetzner in der EU und findet drei passende Stellen. Die Bedarfsanalyse ermittelt 120 Parkplätze. Die städtischen Vorgaben erlauben höchstens 80 Prozent des Bedarfs. Und die Baubewilligung hält fest: 96 Parkplätze sind bewilligt.</p>
 <p>Schritt 3 und 4: Nur die Frage und diese drei Abschnitte gehen an das Sprachmodell von Mistral, ebenfalls in der EU. Mistral formuliert die Antwort, speichert nichts und trainiert nicht damit.</p>
@@ -216,10 +197,8 @@ Forschungsprojekte, Partner-schaften und Kooperationen zur <strong>Evaluierung</
 <h2 id="6-qualität-die-sie-messen-können">6. QUALITÄT, DIE SIE MESSEN KÖNNEN.</h2>
 <p><em>KONTROLLIERTE QUALITÄT</em></p>
 <p>Q!Manto kennt die Regeln Ihres Projekts und weist seine Qualität vor dem Go-Live an Ihrem Fragenkatalog nach.</p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart TD
-    S1[&#34;1 Einlernen&lt;br/&gt;Vorrangregeln und Projektlogik aus Ihrem Fachbereich&#34;] --&gt; S2[&#34;2 Abnehmen&lt;br/&gt;Golden Dataset: Ihr Fragenkatalog, gemessen vor Go-Live&#34;]
-    S2 --&gt; S3[&#34;3 Stabil halten&lt;br/&gt;Modell bleibt wie abgenommen, Updates nur nach Messung&#34;]
-</code></pre><p><strong>Beispiel Parkplätze: Was gilt?</strong></p>
+<p><img src="../allgemein/qk-diagram-68079b21f55d7533.svg" alt="Diagramm (flowchart)" loading="lazy"></p>
+<p><strong>Beispiel Parkplätze: Was gilt?</strong></p>
 <ol>
 <li>Baubewilligung</li>
 <li>Städtische Vorgaben</li>
@@ -236,22 +215,8 @@ Forschungsprojekte, Partner-schaften und Kooperationen zur <strong>Evaluierung</
 <h2 id="7-nur-die-passenden-dokumente-zählen">7. NUR DIE PASSENDEN DOKUMENTE ZÄHLEN.</h2>
 <p><em>DOKUMENT-SUCHFILTER</em></p>
 <p>Ein Suchfilter legt fest, welche Dokumente der Assistent durchsucht und welche zuerst zählen.</p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
-    P1[&#34;1 Alle Dokumente&lt;br/&gt;■ passt ■ Archiv, fremd&#34;] --&gt; P2
-    subgraph P2[&#34;2 Suchfilter wählt aus&#34;]
-        R1[&#34;+ Ordner „Bauakten“&#34;]
-        R2[&#34;+ Dokumenttyp „Norm“&#34;]
-        R3[&#34;– Ordner „Archiv“&#34;]
-        RH[&#34;Ausschluss hat immer Vorrang.&#34;]
-    end
-    P2 --&gt; P3
-    subgraph P3[&#34;3 Wichtiges zuerst&#34;]
-        K1[&#34;1 Normen&#34;]
-        K2[&#34;2 Aktuelle Stände&#34;]
-        K3[&#34;3 Allgemeines&#34;]
-        KH[&#34;Der Rest folgt danach.&#34;]
-    end
-</code></pre><table>
+<p><img src="../allgemein/qk-diagram-de2b9667d36eefa1.svg" alt="Diagramm (flowchart)" loading="lazy"></p>
+<table>
 	<thead>
 			<tr>
 					<th>Passendere Antworten</th>
@@ -383,13 +348,8 @@ dann etwas komplexer → PERFEKT!</p>
 <h2 id="13-wohin-sich-qmanto-entwickelt">13. WOHIN SICH Q!MANTO ENTWICKELT.</h2>
 <p><em>AUSBLICK</em></p>
 <p>In Stufen, jede für sich lauffähig. Die Reihenfolge folgt dem Nutzen.</p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
-    H[&#34;HEUTE&lt;br/&gt;Von Suchen zu Verstehen&lt;br/&gt;&lt;b&gt;Belegte Antworten&lt;/b&gt;&lt;br/&gt;Jede Aussage mit Fundstelle, Qualität am Golden Dataset gemessen&#34;]
-    N[&#34;ALS NÄCHSTES&lt;br/&gt;Von Unsicherheit zu Verlässlichkeit&lt;br/&gt;&lt;b&gt;Rechte und Verbesserungen&lt;/b&gt;&lt;br/&gt;Sichten je Rolle und Bestand, Feedback-Loops&#34;]
-    D[&#34;DANACH&lt;br/&gt;Von Antworten zu Ergebnissen&lt;br/&gt;&lt;b&gt;Agent mit Werkzeugen und externe Quellen&lt;/b&gt;&lt;br/&gt;Begleitet mehrschrittige Aufgaben, die Herkunft jeder Antwort bleibt sichtbar&#34;]
-    V[&#34;VISION&lt;br/&gt;Von einmalig zu wiederverwendet&lt;br/&gt;&lt;b&gt;Neue Dokumente aus Erfahrungswissen&lt;/b&gt;&lt;br/&gt;Protokolle und Berichte auf Basis früherer, vergleichbarer Fälle&#34;]
-    H --&gt; N --&gt; D --&gt; V
-</code></pre><p><strong>Der Mensch bleibt Entscheider: Q!Manto bereitet vor, wirksam wird nur, was Sie übernehmen.</strong></p>
+<p><img src="../allgemein/qk-diagram-402b46a6ae5cc31b.svg" alt="Diagramm (flowchart)" loading="lazy"></p>
+<p><strong>Der Mensch bleibt Entscheider: Q!Manto bereitet vor, wirksam wird nur, was Sie übernehmen.</strong></p>
 <blockquote>
 <p><strong>Sprechernotiz:</strong> Zum Schluss ein Blick nach vorn. Q!Manto entwickelt sich in Stufen. Jede Stufe ist für sich lauffähig, und die Reihenfolge folgt dem Nutzen. Termine nenne ich bewusst nicht, die Reihenfolge steht.</p>
 <p>HEUTE: belegte Antworten. Das haben Sie gesehen: Jede Aussage hat eine Fundstelle, und die Qualität wird am Golden Dataset gemessen. Damit kommen wir vom Suchen zum Verstehen.</p>
@@ -400,31 +360,10 @@ dann etwas komplexer → PERFEKT!</p>
 </blockquote>
 <h2 id="14-ihr-wissen-bleibt-bei-ihnen">14. IHR WISSEN BLEIBT BEI IHNEN.</h2>
 <p><em>KOMPLETT IN DER EU</em></p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
-    subgraph KU[&#34;Kunde – Ihr Projekt&#34;]
-        PA[&#34;Projektablage&lt;br/&gt;Quelle und Master der Daten&#34;]
-        PT[&#34;Projektteam&lt;br/&gt;Login mit MFA&#34;]
-    end
-    subgraph QI[&#34;Q!Manto-Instanz – Hetzner · EU · C5&#34;]
-        AB[&#34;Ablage&lt;br/&gt;Originale&#34;] --&gt; OCR[&#34;OCR&lt;br/&gt;lokal&#34;] --&gt; ZE[&#34;Zerlegen&lt;br/&gt;Abschnitte&#34;] --&gt; VE[&#34;Vektoren&lt;br/&gt;lokal&#34;] --&gt; DB[&#34;Datenbank&lt;br/&gt;Suchindex&#34;] --&gt; SU[&#34;Suche&lt;br/&gt;Abschnitte&#34;]
-        CH[&#34;Chats&lt;br/&gt;löschbar&#34;]
-    end
-    subgraph SM[&#34;Sprachmodell – Mistral · EU&#34;]
-        SMT[&#34;Nur Frage + passende Abschnitte · keine Speicherung · kein Training&lt;br/&gt;Andere Modelle auf Anfrage&#34;]
-        AF[&#34;Antwort formulieren&lt;br/&gt;Speichert keine Daten&#34;]
-    end
-    subgraph AU[&#34;AUNOVIS – Ihr zentraler Vertragspartner&#34;]
-        A1[&#34;Dokumente aufbereiten&lt;br/&gt;Scans, Handschrift, Pläne&#34;] --- A2[&#34;KI &amp; Systeme auswählen&lt;br/&gt;passend zum Use Case&#34;] --- A3[&#34;KI einlernen&lt;br/&gt;Vorrangregeln, Projektlogik&#34;] --- A4[&#34;Qualität nachweisen&lt;br/&gt;Golden Dataset, stabil&#34;] --- A5[&#34;Betreiben &amp; supporten&lt;br/&gt;Updates nur nach Freigabe&#34;]
-    end
-    PA --&gt; AB
-    PT --&gt; SU
-    SU --&gt; AF
-    AF --&gt; CH
-    AB -.-&gt; A1
-</code></pre><p><strong>Zeitachse</strong></p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
-    T1[&#34;Go-Live&#34;] --&gt; T2[&#34;≤ 3 Monate: QS-Kopie gelöscht&#34;] --&gt; T3[&#34;Sicherheitsprotokoll je 12 Monate&#34;] --&gt; T4[&#34;Vertragsende: alles gelöscht&#34;]
-</code></pre><h2 id="15-neun-gründe-für-qmanto">15. NEUN GRÜNDE FÜR Q!MANTO.</h2>
+<p><img src="../allgemein/qk-diagram-1cab4bc41e7400a6.svg" alt="Diagramm (flowchart)" loading="lazy"></p>
+<p><strong>Zeitachse</strong></p>
+<p><img src="../allgemein/qk-diagram-d66624ff7ea814a9.svg" alt="Diagramm (flowchart)" loading="lazy"></p>
+<h2 id="15-neun-gründe-für-qmanto">15. NEUN GRÜNDE FÜR Q!MANTO.</h2>
 <p><em>ANHANG · IM VERGLEICH</em></p>
 <table>
 	<thead>
@@ -485,43 +424,8 @@ dann etwas komplexer → PERFEKT!</p>
 <h2 id="16-eine-instanz-klare-grenzen">16. EINE INSTANZ, KLARE GRENZEN.</h2>
 <p><em>ANHANG · ARCHITEKTUR FÜR IT UND ARCHITEKTEN</em></p>
 <p>Dedizierte Instanz je Kunde. Alles in der EU.</p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
-    subgraph KUNDE[&#34;KUNDE&#34;]
-        NU[&#34;Nutzer&lt;br/&gt;Browser · Login mit MFA&#34;]
-        QS[&#34;Quellsysteme&lt;br/&gt;SharePoint, Fileshare, DMS, E-Mail – bleiben Master der Daten&#34;]
-        IDP[&#34;Identity Provider&lt;br/&gt;SSO / Entra ID (optional)&#34;]
-    end
-    subgraph RZ[&#34;RECHENZENTRUM EU · HETZNER · BSI C5 (TYP 2)&#34;]
-        subgraph INST[&#34;Q!MANTO-INSTANZ · dediziert je Kunde · getrennte Datenhaltung&#34;]
-            subgraph ZA[&#34;ZUGANG &amp; ANWENDUNG&#34;]
-                RP[&#34;Reverse Proxy&lt;br/&gt;TLS-Terminierung, WAF, Rate-Limits&#34;]
-                WA[&#34;Web-App &amp; API&lt;br/&gt;Chat, Belege-Vorschau, Rollen &amp; Rechte&#34;]
-                OR[&#34;Orchestrierung / Agent&lt;br/&gt;RAG, Vorrangregeln, Einzelbelege&#34;]
-            end
-            subgraph VA[&#34;VERARBEITUNG&#34;]
-                IN[&#34;Ingestion&lt;br/&gt;Connectors → OCR → Chunking → Embedding&#34;]
-                LM[&#34;Lokale Modelle (GPU)&lt;br/&gt;OCR, Embedding, Reranking – in der Instanz&#34;]
-                MG[&#34;Modell-Gateway&lt;br/&gt;anbieterunabhängig, Version fixiert, ZDR&#34;]
-            end
-            subgraph DH[&#34;DATENHALTUNG · verschlüsselt, pro Kunde getrennt&#34;]
-                OS[&#34;Object Storage&lt;br/&gt;Originale, Quellenansicht&#34;]
-                VDB[&#34;Vektor-DB&lt;br/&gt;Abschnitte + Metadaten&#34;]
-                PG[&#34;PostgreSQL&lt;br/&gt;Nutzer, Chats (löschbar)&#34;]
-                LOG[&#34;Logs &amp; Monitoring&lt;br/&gt;ohne Inhalte, 12 Monate&#34;]
-            end
-        end
-    end
-    subgraph MIS[&#34;MISTRAL AI · EU&#34;]
-        LLM[&#34;LLM-API&lt;br/&gt;Zero Data Retention · kein Training · nur Frage + Abschnitte · andere Modelle auf Anfrage&#34;]
-    end
-    subgraph AUN[&#34;AUNOVIS · BETRIEB&#34;]
-        OPS[&#34;Operations &amp; QS&lt;br/&gt;Monitoring, Updates nach Freigabe, Golden-Dataset-Prüfung, Support&#34;]
-    end
-    NU -- &#34;1&#34; --&gt; RP
-    QS -- &#34;2&#34; --&gt; IN
-    MG -- &#34;3&#34; --&gt; LLM
-    OPS -- &#34;4&#34; --&gt; INST
-</code></pre><p><!-- raw HTML omitted -->1  HTTPS/TLS, MFA     2  Connector, lesend – Quellen werden angebunden, nicht kopiert     3  Nur Frage + passende Abschnitte, TLS, keine Speicherung     4  Betriebszugang über VPN, protokolliert     ·     Andere Sprachmodelle oder Betrieb in der Instanz auf Anfrage<!-- raw HTML omitted --></p>
+<p><img src="../allgemein/qk-diagram-efd81190b9a9f84d.svg" alt="Diagramm (flowchart)" loading="lazy"></p>
+<p><!-- raw HTML omitted -->1  HTTPS/TLS, MFA     2  Connector, lesend – Quellen werden angebunden, nicht kopiert     3  Nur Frage + passende Abschnitte, TLS, keine Speicherung     4  Betriebszugang über VPN, protokolliert     ·     Andere Sprachmodelle oder Betrieb in der Instanz auf Anfrage<!-- raw HTML omitted --></p>
 </article>
   </main>
 </div>

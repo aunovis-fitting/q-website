@@ -61,12 +61,15 @@
     <span class="site-name">Q!Manto</span>
   </div>
 </div>
-<section class="banner">
+<section class="banner with-picture">
   <div class="banner-inner">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Intranet2</a> / <a href="../../q-manto/index.html">Q!Manto</a> / <a href="../../q-manto/bauindustrie/index.html">Bauindustrie</a> / <span>Q!Manto – Datenschutz und Souveränität als Grundprinzip</span></nav>
+    <div class="banner-text">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Intranet2</a> / <a href="../../q-manto/index.html">Q!Manto</a> / <a href="../../q-manto/bauindustrie/index.html">Bauindustrie</a> / <span>Q!Manto – Datenschutz und Souveränität als Grundprinzip</span></nav>
 
-    <h1>Q!Manto – Datenschutz und Souveränität als Grundprinzip</h1>
-    
+      <h1>Q!Manto – Datenschutz und Souveränität als Grundprinzip</h1>
+      
+    </div>
+    <figure class="banner-picture" style="--picture: url('/q-manto/bauindustrie/images/datensouveraenitaet-qmanto-logo.png')"><img src="../../q-manto/bauindustrie/images/datensouveraenitaet-qmanto-logo.png" alt=""></figure>
   </div>
   
 </section>
@@ -261,39 +264,10 @@ Damit die Nutzer per Klick die Fundstelle im Original sehen können. Ein direkte
 </blockquote>
 <h2 id="ihr-wissen-bleibt-bei-ihnen">Ihr Wissen bleibt bei Ihnen.</h2>
 <p><em>ARCHITEKTUR · ENDE ZU ENDE AUF EINEN BLICK</em></p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart TB
-    subgraph KUNDE[&#34;Kunde – Ihr Projekt&#34;]
-        direction LR
-        PA[&#34;Projektablage&lt;br/&gt;Quelle und Master der Daten&#34;]
-        PT[&#34;Projektteam&lt;br/&gt;Login mit MFA&#34;]
-    end
-    subgraph INST[&#34;Q!Manto-Instanz – Hetzner · EU · C5&#34;]
-        direction LR
-        AB[&#34;Ablage&lt;br/&gt;Originale&#34;] --&gt; OCR[&#34;OCR&lt;br/&gt;lokal&#34;] --&gt; ZER[&#34;Zerlegen&lt;br/&gt;Abschnitte&#34;] --&gt; VEK[&#34;Vektoren&lt;br/&gt;lokal&#34;] --&gt; DB[&#34;Datenbank&lt;br/&gt;Suchindex&#34;] --&gt; SU[&#34;Suche&lt;br/&gt;Abschnitte&#34;]
-        CH[&#34;Chats&lt;br/&gt;löschbar&#34;]
-    end
-    subgraph LLM[&#34;Sprachmodell – Mistral · EU&#34;]
-        direction LR
-        HINWEIS[&#34;Nur Frage + passende Abschnitte · keine Speicherung · kein Training&lt;br/&gt;Andere Modelle auf Anfrage&#34;]
-        AF[&#34;Antwort formulieren&lt;br/&gt;Speichert keine Daten&#34;]
-    end
-    subgraph AUN[&#34;AUNOVIS – Ihr zentraler Vertragspartner&#34;]
-        direction LR
-        A1[&#34;Dokumente aufbereiten&lt;br/&gt;Scans, Handschrift, Pläne&#34;]
-        A2[&#34;KI &amp; Systeme auswählen&lt;br/&gt;passend zum Use Case&#34;]
-        A3[&#34;KI einlernen&lt;br/&gt;Vorrangregeln, Projektlogik&#34;]
-        A4[&#34;Qualität nachweisen&lt;br/&gt;Golden Dataset, stabil&#34;]
-        A5[&#34;Betreiben &amp; supporten&lt;br/&gt;Updates nur nach Freigabe&#34;]
-    end
-    PA --&gt; AB
-    PT --&gt; SU
-    SU --&gt; AF
-    AF --&gt; CH
-    AB -.-&gt; A1
-</code></pre><p><strong>Zeitachse</strong></p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
-    T1[&#34;Go-Live&#34;] --&gt; T2[&#34;≤ 3 Monate: QS-Kopie gelöscht&#34;] --&gt; T3[&#34;Sicherheitsprotokoll je 12 Monate&#34;] --&gt; T4[&#34;Vertragsende: alles gelöscht&#34;]
-</code></pre><h2 id="wer-sieht-was-ausgeblendet">Wer sieht was. (ausgeblendet)</h2>
+<p><img src="../../q-manto/bauindustrie/qk-diagram-dc408ebcf566e0d8.svg" alt="Diagramm (flowchart)" loading="lazy"></p>
+<p><strong>Zeitachse</strong></p>
+<p><img src="../../q-manto/bauindustrie/qk-diagram-d66624ff7ea814a9.svg" alt="Diagramm (flowchart)" loading="lazy"></p>
+<h2 id="wer-sieht-was-ausgeblendet">Wer sieht was. (ausgeblendet)</h2>
 <p><em>LEITFRAGE 2 · WER HAT ZUGRIFF?</em></p>
 <table>
 	<thead>
@@ -673,14 +647,8 @@ Derzeit sehen alle freigeschalteten Nutzer denselben Bestand. Das entspricht der
 </blockquote>
 <h2 id="vom-upload-bis-zur-suche-ausgeblendet">Vom Upload bis zur Suche. (ausgeblendet)</h2>
 <p><em>DER WEG EINES DOKUMENTS</em></p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
-    PA[&#34;Projektablage&lt;br/&gt;DBM&#34;] --&gt; S1
-    subgraph RZ[&#34;Rechenzentrum Hetzner · EU&#34;]
-        direction LR
-        S1[&#34;1 · Ablage&lt;br/&gt;Originale im geschützten Speicher, Grundlage der Quellenansicht&#34;] --&gt; S2[&#34;2 · Texterkennung&lt;br/&gt;Lokales Modell liest den Text aus, auch aus Scans&#34;] --&gt; S3[&#34;3 · Zerlegen&lt;br/&gt;Text wird in kurze Abschnitte geteilt&#34;] --&gt; S4[&#34;4 · Vektorisierung&lt;br/&gt;Lokales Modell übersetzt jeden Abschnitt in eine Zahlenfolge&#34;] --&gt; S5[&#34;5 · Datenbank&lt;br/&gt;Abschnitte werden für die Suche abgelegt&#34;]
-    end
-    RZ -.-&gt; MO[&#34;Mistral OCR&lt;br/&gt;optional&lt;br/&gt;Für Schritt 2, falls mehr Qualität nötig ist. Gleicher Vertrag: Verarbeitung in der EU, keine Speicherung.&#34;]
-</code></pre><p><strong>Alle Schritte laufen auf Rechnern von Hetzner in der EU.</strong> Die Modelle für Texterkennung und Vektorisierung laufen dort lokal.</p>
+<p><img src="../../q-manto/bauindustrie/qk-diagram-2f0debe2a8bf0e71.svg" alt="Diagramm (flowchart)" loading="lazy"></p>
+<p><strong>Alle Schritte laufen auf Rechnern von Hetzner in der EU.</strong> Die Modelle für Texterkennung und Vektorisierung laufen dort lokal.</p>
 <blockquote>
 <p><strong>Sprechernotiz:</strong> Kernaussage: Die Aufbereitung der Dokumente läuft vollständig auf Rechnern von Hetzner in der EU. Die Modelle für Texterkennung und Vektorisierung laufen dort lokal, es werden keine externen Dienste aufgerufen.</p>
 <p>Vektorisierung: Jeder Textabschnitt wird in eine Zahlenfolge übersetzt, die seine Bedeutung abbildet. So findet die Suche auch Stellen, die andere Wörter verwenden als die Frage.</p>
@@ -690,28 +658,8 @@ Etablierte Modelle, die AUNOVIS selbst auf den Hetzner-Rechnern betreibt. Entsch
 </blockquote>
 <h2 id="der-bestand-bleibt-wo-er-ist-ausgeblendet">Der Bestand bleibt, wo er ist. (ausgeblendet)</h2>
 <p><em>DER WEG EINER FRAGE</em> – Beispiel</p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
-    subgraph PT[&#34;Projektteam DBM&#34;]
-        F[&#34;1 · Frage&lt;br/&gt;„Bis wann muss die Fassadenbemusterung freigegeben sein?“&#34;]
-        A[&#34;5 · Antwort mit Beleg&lt;br/&gt;Freigabe bis KW 20. Ursprünglich KW 18, verschoben durch Änderungsantrag 112.&lt;br/&gt;Quellen: Protokoll KOO 14, S. 3 · Änderungsantrag 112, S. 1&#34;]
-    end
-    subgraph RZ[&#34;Rechenzentrum Hetzner · EU&#34;]
-        DB[&#34;Gesamter Dokumentbestand&lt;br/&gt;Tausende Abschnitte gespeichert&#34;]
-        subgraph SU[&#34;2 · Suche: die passendsten Abschnitte&#34;]
-            T1[&#34;Protokoll KOO 14 · S. 3&lt;br/&gt;… Freigabe der Fassadenmuster bis KW 18 …&#34;]
-            T2[&#34;Terminplan Rev. C&lt;br/&gt;… Meilenstein M7: Fassade freigegeben …&#34;]
-            T3[&#34;Änderungsantrag 112 · S. 1&lt;br/&gt;… Verschiebung der Bemusterung um zwei Wochen …&#34;]
-        end
-    end
-    subgraph MI[&#34;Mistral · EU&#34;]
-        M[&#34;3 · 4&lt;br/&gt;Empfängt Frage und Abschnitte, formuliert die Antwort und schickt sie zurück.&#34;]
-        G[&#34;Gespeichert: nichts&lt;br/&gt;Keine Speicherung, kein Training&#34;]
-    end
-    F --&gt; DB
-    SU --&gt; M
-    M --&gt; SU
-    SU --&gt; A
-</code></pre><p><strong>Nur diese Abschnitte und die Frage gehen weiter an das Sprachmodell.</strong></p>
+<p><img src="../../q-manto/bauindustrie/qk-diagram-710a2b866818d90f.svg" alt="Diagramm (flowchart)" loading="lazy"></p>
+<p><strong>Nur diese Abschnitte und die Frage gehen weiter an das Sprachmodell.</strong></p>
 <blockquote>
 <p><strong>Sprechernotiz:</strong> Kernaussage: Der Dokumentbestand bleibt vollständig im Rechenzentrum. An das Sprachmodell gehen pro Anfrage nur die Frage und wenige passende Textabschnitte.</p>
 <p>Ablauf am fiktiven Beispiel:</p>
