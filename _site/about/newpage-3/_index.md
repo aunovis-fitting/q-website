@@ -1,4 +1,4 @@
 ---
 title: "Newpage 3"
-image: "../../../_pictures/about-newpage-3-jsCtEf9bR40.jpg"
+image: "../../../_pictures/about-newpage-3-xrLGt8vF5Go.jpg"
 ---

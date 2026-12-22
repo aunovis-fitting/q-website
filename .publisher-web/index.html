@@ -61,11 +61,15 @@
     <span class="site-name">Intranet</span>
   </div>
 </div>
-<section class="hero with-picture" style="--picture: url('/qk-picture.svg')">
+<section class="hero with-picture">
+  <img class="backdrop" src="./qk-picture.svg" alt="" aria-hidden="true">
   <div class="hero-inner">
-    <h1>Intranet2</h1>
-    
-    <a class="button" href="#content">Mehr erfahren <span aria-hidden="true">→</span></a>
+    <div class="hero-text">
+      <h1>Intranet2</h1>
+      
+      <a class="button" href="#content">Mehr erfahren <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="hero-picture"><img src="./qk-picture.svg" alt=""></figure>
   </div>
   <span class="accent" aria-hidden="true"></span>
 </section>
@@ -81,6 +85,7 @@
 .qk-tile:hover,.qk-tile:focus-visible{box-shadow:0 .3rem 1rem rgba(0,0,0,.12);transform:translateY(-1px)}
 .qk-tile-frame{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:rgba(127,127,127,.12)}
 .qk-tiles .qk-tile-frame>img{display:block;width:100%;height:100%;max-width:none;min-height:0;margin:0;object-fit:cover}
+.qk-tiles .qk-tile-frame>.qk-tile-backdrop{display:none}
 .qk-tiles .qk-collage{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2px}
 .qk-collage-empty{background:rgba(127,127,127,.18)}
 .qk-tile-body{display:flex;flex-direction:column;gap:.35rem;padding:.8rem .9rem 1rem}
@@ -89,15 +94,15 @@
 .qk-tile-text{font-size:.92em;opacity:.85;line-height:1.45}
 </style>
 <ul class="qk-tiles">
-  <li><a class="qk-tile" href="./allgemein/index.html"><span class="qk-tile-frame" style="--picture: url('/allgemein/qk-picture.jpg')"><img class="qk-tile-picture" src="./allgemein/qk-picture.jpg" alt="" loading="lazy" title="Foto: John Cardamone / Unsplash"></span><span class="qk-tile-body"><span class="qk-tile-kind">4 Seiten</span><span class="qk-tile-title">Allgemein</span></span>
+  <li><a class="qk-tile" href="./allgemein/index.html"><span class="qk-tile-frame"><img class="qk-tile-backdrop" src="./allgemein/qk-picture.jpg" alt="" aria-hidden="true" loading="lazy"><img class="qk-tile-picture" src="./allgemein/qk-picture.jpg" alt="" loading="lazy" title="Foto: Elishia Jayye / Unsplash"></span><span class="qk-tile-body"><span class="qk-tile-kind">4 Seiten</span><span class="qk-tile-title">Allgemein</span></span>
   </a></li>
-  <li><a class="qk-tile" href="./about/index.html"><span class="qk-tile-frame" style="--picture: url('/about/qk-picture.jpg')"><img class="qk-tile-picture" src="./about/qk-picture.jpg" alt="" loading="lazy" title="Foto: Volodymyr Hryshchenko / Unsplash"></span><span class="qk-tile-body"><span class="qk-tile-title">Über uns</span><span class="qk-tile-text">Wer wir sind und was wir tun.</span></span>
+  <li><a class="qk-tile" href="./about/index.html"><span class="qk-tile-frame"><img class="qk-tile-backdrop" src="./about/qk-picture.jpg" alt="" aria-hidden="true" loading="lazy"><img class="qk-tile-picture" src="./about/qk-picture.jpg" alt="" loading="lazy" title="Foto: Scott Graham / Unsplash"></span><span class="qk-tile-body"><span class="qk-tile-title">Über uns</span><span class="qk-tile-text">Wer wir sind und was wir tun.</span></span>
   </a></li>
-  <li><a class="qk-tile" href="./knowledge/index.html"><span class="qk-tile-frame" style="--picture: url('/knowledge/qk-picture.jpg')"><img class="qk-tile-picture" src="./knowledge/qk-picture.jpg" alt="" loading="lazy" title="Foto: Gabriella Clare Marino / Unsplash"></span><span class="qk-tile-body"><span class="qk-tile-title">Wissen</span><span class="qk-tile-text">Wissenssammlungen aus Q!Notes und anderen Anwendungen.</span></span>
+  <li><a class="qk-tile" href="./knowledge/index.html"><span class="qk-tile-frame"><img class="qk-tile-backdrop" src="./knowledge/qk-picture.jpg" alt="" aria-hidden="true" loading="lazy"><img class="qk-tile-picture" src="./knowledge/qk-picture.jpg" alt="" loading="lazy" title="Foto: Element5 Digital / Unsplash"></span><span class="qk-tile-body"><span class="qk-tile-title">Wissen</span><span class="qk-tile-text">Wissenssammlungen aus Q!Notes und anderen Anwendungen.</span></span>
   </a></li>
-  <li><a class="qk-tile" href="./q-manto/index.html"><span class="qk-tile-frame" style="--picture: url('/q-manto/qk-picture.svg')"><img class="qk-tile-picture" src="./q-manto/qk-picture.svg" alt="" loading="lazy" title="Foto: Claude (AI)"></span><span class="qk-tile-body"><span class="qk-tile-kind">8 Seiten</span><span class="qk-tile-title">Q!Manto</span></span>
+  <li><a class="qk-tile" href="./q-manto/index.html"><span class="qk-tile-frame"><img class="qk-tile-backdrop" src="./q-manto/qk-picture.svg" alt="" aria-hidden="true" loading="lazy"><img class="qk-tile-picture" src="./q-manto/qk-picture.svg" alt="" loading="lazy" title="Foto: Claude (AI)"></span><span class="qk-tile-body"><span class="qk-tile-kind">8 Seiten</span><span class="qk-tile-title">Q!Manto</span></span>
   </a></li>
-  <li><a class="qk-tile" href="./aunovis/index.html"><span class="qk-tile-frame" style="--picture: url('/aunovis/qk-picture.svg')"><img class="qk-tile-picture" src="./aunovis/qk-picture.svg" alt="" loading="lazy" title="Foto: Claude (AI)"></span><span class="qk-tile-body"><span class="qk-tile-kind">101 Seiten</span><span class="qk-tile-title">Aunovis</span></span>
+  <li><a class="qk-tile" href="./aunovis/index.html"><span class="qk-tile-frame"><img class="qk-tile-backdrop" src="./aunovis/qk-picture.svg" alt="" aria-hidden="true" loading="lazy"><img class="qk-tile-picture" src="./aunovis/qk-picture.svg" alt="" loading="lazy" title="Foto: Claude (AI)"></span><span class="qk-tile-body"><span class="qk-tile-kind">101 Seiten</span><span class="qk-tile-title">Aunovis</span></span>
   </a></li>
 </ul>
 </article>

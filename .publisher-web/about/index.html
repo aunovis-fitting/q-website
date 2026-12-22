@@ -62,6 +62,7 @@
   </div>
 </div>
 <section class="banner with-picture">
+  <img class="backdrop" src="../about/qk-picture.jpg" alt="" aria-hidden="true">
   <div class="banner-inner">
     <div class="banner-text">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Intranet2</a> / <span>Über uns</span></nav>
@@ -69,9 +70,9 @@
       <h1>Über uns</h1>
       
     </div>
-    <figure class="banner-picture" style="--picture: url('/about/qk-picture.jpg')"><img src="../about/qk-picture.jpg" alt=""></figure>
+    <figure class="banner-picture"><img src="../about/qk-picture.jpg" alt=""></figure>
   </div>
-  <span class="credit">Foto: Volodymyr Hryshchenko / Unsplash</span>
+  <span class="credit">Foto: Scott Graham / Unsplash</span>
 </section>
 
 <div class="layout" id="content">
@@ -93,6 +94,7 @@
 .qk-tile:hover,.qk-tile:focus-visible{box-shadow:0 .3rem 1rem rgba(0,0,0,.12);transform:translateY(-1px)}
 .qk-tile-frame{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:rgba(127,127,127,.12)}
 .qk-tiles .qk-tile-frame>img{display:block;width:100%;height:100%;max-width:none;min-height:0;margin:0;object-fit:cover}
+.qk-tiles .qk-tile-frame>.qk-tile-backdrop{display:none}
 .qk-tiles .qk-collage{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2px}
 .qk-collage-empty{background:rgba(127,127,127,.18)}
 .qk-tile-body{display:flex;flex-direction:column;gap:.35rem;padding:.8rem .9rem 1rem}
@@ -101,7 +103,7 @@
 .qk-tile-text{font-size:.92em;opacity:.85;line-height:1.45}
 </style>
 <ul class="qk-tiles">
-  <li><a class="qk-tile" href="../about/newpage-3/index.html"><span class="qk-tile-frame" style="--picture: url('/about/newpage-3/qk-picture.jpg')"><img class="qk-tile-picture" src="../about/newpage-3/qk-picture.jpg" alt="" loading="lazy" title="Foto: Alexander von Schulz / Unsplash"></span><span class="qk-tile-body"><span class="qk-tile-title">Newpage 3</span></span>
+  <li><a class="qk-tile" href="../about/newpage-3/index.html"><span class="qk-tile-frame"><img class="qk-tile-backdrop" src="../about/newpage-3/qk-picture.jpg" alt="" aria-hidden="true" loading="lazy"><img class="qk-tile-picture" src="../about/newpage-3/qk-picture.jpg" alt="" loading="lazy" title="Foto: Brett Jordan / Unsplash"></span><span class="qk-tile-body"><span class="qk-tile-title">Newpage 3</span></span>
   </a></li>
 </ul>
 </article>
