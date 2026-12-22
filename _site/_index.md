@@ -1,5 +1,5 @@
 ---
 title: "Intranet2"
-image: "../_pictures/ai-start.svg"
+image: "../_pictures/page-8bghKxNU1j0.jpg"
 ---
 Willkommen im Intranet.

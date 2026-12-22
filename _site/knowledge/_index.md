@@ -1,5 +1,5 @@
 ---
 title: "Wissen"
-image: "../../_pictures/knowledge-2JIvboGLeho.jpg"
+image: "../../_pictures/knowledge-OyCl7Y4y0Bk.jpg"
 ---
 Wissenssammlungen aus Q!Notes und anderen Anwendungen.
