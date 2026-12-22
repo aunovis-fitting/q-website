@@ -69,10 +69,6 @@
     {
       "title": "Q!Manto",
       "page": "q-manto",
-      "picture": {
-        "file": "ai-q-manto.svg",
-        "author": "Claude (AI)"
-      },
       "children": [
         {
           "title": "Preisstrategie",
