@@ -1,4 +1,4 @@
 ---
-image: "../../../../_pictures/ai-q-manto-huhu-page1.svg"
 title: "page1"
+image: "../../../../_pictures/q-manto-huhu-page1-A8iRj2qY-kw.jpg"
 ---

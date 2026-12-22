@@ -1,5 +1,5 @@
 ---
 title: "Über uns"
-image: "../../_pictures/ai-about.svg"
+image: "../../_pictures/about-5fNmWej4tAA.jpg"
 ---
 Wer wir sind und was wir tun.

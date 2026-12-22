@@ -1,4 +1,4 @@
 ---
-image: "../../../_pictures/ai-q-manto-industrie.svg"
 title: "Industrie"
+image: "../../../_pictures/q-manto-industrie-pWUyHVJgLhg.jpg"
 ---

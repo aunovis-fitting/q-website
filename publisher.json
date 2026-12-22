@@ -18,24 +18,30 @@
       "page": "allgemein",
       "node": "Allgemein",
       "picture": {
-        "file": "ai-allgemein.svg",
-        "author": "Claude (AI)"
+        "file": "allgemein-lk_LyN8bC4A.jpg",
+        "author": "Elishia Jayye",
+        "authorUrl": "https://unsplash.com/@elishiajayye?utm_source=qkpublisher&utm_medium=referral",
+        "source": "https://unsplash.com/photos/gener-curtain-wall-building-during-daytime-lk_LyN8bC4A?utm_source=qkpublisher&utm_medium=referral"
       }
     },
     {
       "title": "Über uns",
       "page": "about",
       "picture": {
-        "file": "ai-about.svg",
-        "author": "Claude (AI)"
+        "file": "about-5fNmWej4tAA.jpg",
+        "author": "Scott Graham",
+        "authorUrl": "https://unsplash.com/@amstram?utm_source=qkpublisher&utm_medium=referral",
+        "source": "https://unsplash.com/photos/person-holding-pencil-near-laptop-computer-5fNmWej4tAA?utm_source=qkpublisher&utm_medium=referral"
       },
       "children": [
         {
           "title": "Newpage 3",
           "page": "about/newpage-3",
           "picture": {
-            "file": "ai-about-newpage-3.svg",
-            "author": "Claude (AI)"
+            "file": "about-newpage-3-ojqmWJ1Js7M.jpg",
+            "author": "Brett Jordan",
+            "authorUrl": "https://unsplash.com/@brett_jordan?utm_source=qkpublisher&utm_medium=referral",
+            "source": "https://unsplash.com/photos/close-up-of-a-sign-with-letters-nw3-ojqmWJ1Js7M?utm_source=qkpublisher&utm_medium=referral"
           }
         }
       ]
@@ -44,8 +50,10 @@
       "title": "Wissen",
       "page": "knowledge",
       "picture": {
-        "file": "ai-knowledge.svg",
-        "author": "Claude (AI)"
+        "file": "knowledge-OyCl7Y4y0Bk.jpg",
+        "author": "Element5 Digital",
+        "authorUrl": "https://unsplash.com/@element5digital?utm_source=qkpublisher&utm_medium=referral",
+        "source": "https://unsplash.com/photos/red-apple-fruit-on-four-pyle-books-OyCl7Y4y0Bk?utm_source=qkpublisher&utm_medium=referral"
       },
       "children": [
         {
@@ -71,32 +79,40 @@
           "page": "q-manto/preisstrategie",
           "node": "Preisstrategie",
           "picture": {
-            "file": "ai-q-manto-preisstrategie.svg",
-            "author": "Claude (AI)"
+            "file": "q-manto-preisstrategie-ip7GFn5JqX8.jpg",
+            "author": "Jakub Żerdzicki",
+            "authorUrl": "https://unsplash.com/@jakubzerdzicki?utm_source=qkpublisher&utm_medium=referral",
+            "source": "https://unsplash.com/photos/smartphone-calculator-on-desk-with-financial-charts-behind-ip7GFn5JqX8?utm_source=qkpublisher&utm_medium=referral"
           }
         },
         {
           "title": "Industrie",
           "page": "q-manto/industrie",
           "picture": {
-            "file": "ai-q-manto-industrie.svg",
-            "author": "Claude (AI)"
+            "file": "q-manto-industrie-pWUyHVJgLhg.jpg",
+            "author": "Homa Appliances",
+            "authorUrl": "https://unsplash.com/@homaappliances?utm_source=qkpublisher&utm_medium=referral",
+            "source": "https://unsplash.com/photos/a-large-machine-in-a-large-building-pWUyHVJgLhg?utm_source=qkpublisher&utm_medium=referral"
           }
         },
         {
           "title": "Huhu",
           "page": "q-manto/huhu",
           "picture": {
-            "file": "ai-q-manto-huhu.svg",
-            "author": "Claude (AI)"
+            "file": "q-manto-huhu-3QsoKG6RXtE.jpg",
+            "author": "Colton Sturgeon",
+            "authorUrl": "https://unsplash.com/@coltonsturgeon?utm_source=qkpublisher&utm_medium=referral",
+            "source": "https://unsplash.com/photos/woman-standing-showing-shocking-face-3QsoKG6RXtE?utm_source=qkpublisher&utm_medium=referral"
           },
           "children": [
             {
               "title": "page1",
               "page": "q-manto/huhu/page1",
               "picture": {
-                "file": "ai-q-manto-huhu-page1.svg",
-                "author": "Claude (AI)"
+                "file": "q-manto-huhu-page1-A8iRj2qY-kw.jpg",
+                "author": "Brett Jordan",
+                "authorUrl": "https://unsplash.com/@brett_jordan?utm_source=qkpublisher&utm_medium=referral",
+                "source": "https://unsplash.com/photos/close-up-of-text-from-a-book-on-an-open-book-A8iRj2qY-kw?utm_source=qkpublisher&utm_medium=referral"
               }
             }
           ]
@@ -105,32 +121,40 @@
           "title": "Allgemein",
           "page": "q-manto/allgemein",
           "picture": {
-            "file": "ai-q-manto-allgemein.svg",
-            "author": "Claude (AI)"
+            "file": "q-manto-allgemein-jLwVAUtLOAQ.jpg",
+            "author": "RetroSupply",
+            "authorUrl": "https://unsplash.com/@retrosupply?utm_source=qkpublisher&utm_medium=referral",
+            "source": "https://unsplash.com/photos/vintage-teal-typewriter-beside-book-jLwVAUtLOAQ?utm_source=qkpublisher&utm_medium=referral"
           }
         },
         {
           "title": "New page",
           "page": "q-manto/new-page",
           "picture": {
-            "file": "ai-q-manto-new-page.svg",
-            "author": "Claude (AI)"
+            "file": "q-manto-new-page-OX1TXahR7Ng.jpg",
+            "author": "Team Nocoloco",
+            "authorUrl": "https://unsplash.com/@teamnocoloco?utm_source=qkpublisher&utm_medium=referral",
+            "source": "https://unsplash.com/photos/a-computer-screen-with-the-words-the-modern-way-to-build-for-the-web-OX1TXahR7Ng?utm_source=qkpublisher&utm_medium=referral"
           }
         },
         {
           "title": "New page",
           "page": "q-manto/new-page-2",
           "picture": {
-            "file": "ai-q-manto-new-page-2.svg",
-            "author": "Claude (AI)"
+            "file": "q-manto-new-page-2-GSgMlB1FDYU.jpg",
+            "author": "Tim Wildsmith",
+            "authorUrl": "https://unsplash.com/@timwildsmith?utm_source=qkpublisher&utm_medium=referral",
+            "source": "https://unsplash.com/photos/text-GSgMlB1FDYU?utm_source=qkpublisher&utm_medium=referral"
           }
         },
         {
           "title": "New page 2",
           "page": "q-manto/new-page-2-2",
           "picture": {
-            "file": "ai-q-manto-new-page-2-2.svg",
-            "author": "Claude (AI)"
+            "file": "q-manto-new-page-2-2-CHlxFU5fuVQ.jpg",
+            "author": "Brett Jordan",
+            "authorUrl": "https://unsplash.com/@brett_jordan?utm_source=qkpublisher&utm_medium=referral",
+            "source": "https://unsplash.com/photos/a-close-up-of-a-book-with-text-on-it-CHlxFU5fuVQ?utm_source=qkpublisher&utm_medium=referral"
           }
         },
         {
@@ -138,8 +162,10 @@
           "page": "q-manto/bauindustrie",
           "node": "Bauindustrie",
           "picture": {
-            "file": "ai-q-manto-bauindustrie.svg",
-            "author": "Claude (AI)"
+            "file": "q-manto-bauindustrie-x-ghf9LjrVg.jpg",
+            "author": "Scott Blake",
+            "authorUrl": "https://unsplash.com/@sunburned_surveyor?utm_source=qkpublisher&utm_medium=referral",
+            "source": "https://unsplash.com/photos/seven-construction-workers-standing-on-white-field-x-ghf9LjrVg?utm_source=qkpublisher&utm_medium=referral"
           }
         }
       ]

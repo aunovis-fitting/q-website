@@ -1,4 +1,4 @@
 ---
-image: "../../../_pictures/ai-q-manto-huhu.svg"
 title: "Huhu"
+image: "../../../_pictures/q-manto-huhu-3QsoKG6RXtE.jpg"
 ---

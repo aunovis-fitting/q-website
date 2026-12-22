@@ -1,4 +1,4 @@
 ---
-image: "../../../_pictures/ai-q-manto-allgemein.svg"
 title: "Allgemein"
+image: "../../../_pictures/q-manto-allgemein-jLwVAUtLOAQ.jpg"
 ---
